@@ -1,0 +1,539 @@
+# Research protocol
+
+**Version 1.0, approved by the researcher on 17 December 2026.** Day 1 is
+complete. No recordings have been chosen or analysed, and the analysis settings
+are not frozen yet. Once they are, any change goes in section 10.
+
+## 1. Questions
+
+**Q1, computational:** How do the choice of rhythmic features, representation
+and similarity measure change which musical excerpts are judged similar, and why?
+
+**Q2, perceptual:** Which mathematical representations correspond most closely
+to listeners' ratings of rhythmic similarity?
+
+Both are planned core parts. Q1 is designed to stand alone if recruitment or
+permission for Q2 fails. In that case, no claim is made about perception.
+
+## 2. Terms
+
+| Term | Meaning here |
+|---|---|
+| Onset | A moment where the sound's spectrum suddenly increases. It may be a drum, a syllable, a chord change or a detection error. |
+| Beat | A regular pulse a listener might tap. It is inferred, and can fall on silence. |
+| IOI | Inter-onset interval: the time between consecutive *detected* onsets. |
+| Algorithmic similarity | A number produced by a chosen method. |
+| Perceived similarity | What a listener reports. Never inferred from the number above. |
+
+## 3. Recordings
+
+- **12 evaluation songs**, giving 12 x 11 / 2 = **66 pairs**. They are not
+  analysed until settings are frozen. Quality and diversity come first.
+- **Up to 3 additional development songs**, kept separate from the evaluation
+  songs throughout. They are used to test the feature-extraction pipeline and
+  practise the analysis. They are never part of the 66 pairs or the listening
+  study.
+- Development songs may be used to fix errors and to choose settings by **how
+  accurately onsets and tempo are detected**, checked by hand. They must not be
+  used to choose settings because the similarity results look favourable.
+- If suitable development songs are impractical to find, the project continues
+  with the 12 evaluation songs. Settings are then chosen on synthetic audio and
+  library defaults, fixed before the evaluation songs are analysed, and the lack
+  of a check on separate real music is reported as a limitation.
+- From each recording, take **two 20-second clips** from sections that sound
+  rhythmically alike. Clip A is used for the main comparisons and the listening
+  study, and clip B only for the same-track check.
+- Twenty seconds is the initial length. Listeners and algorithms must judge *the
+  same audio*, so if it changes, it changes for both, before settings are frozen.
+
+A recording is suitable if:
+
+- it was lawfully obtained (purchased download, own CD where copying is
+  permitted, or Creative Commons), with no stream ripping or DRM removal;
+- it is a full musical mix with a reasonably steady tempo in the clips;
+- it adds variety in genre, instrumentation, tempo or rhythmic character;
+- for evaluation recordings, we are cleared to play it to participants (section 11).
+
+The set should include tracks with similar tempos but different rhythms, and
+tracks that feel related at different tempos. H1 cannot be tested without both
+kinds. Genre and tempo should not always change together, or their effects
+cannot be told apart.
+
+**Before computing any similarity score**, fix the clip times and classify every
+evaluation pair as described below. Recordings may be replaced for quality
+reasons before that point, but never because of their scores.
+
+### Classifying pairs
+
+**Rhythmic organisation, by ear.** Label each pair *alike*, *different* or
+*unsure*, by listening for specific things: how patterns repeat, how sounds are
+spaced, and where the accents fall. Write a brief rationale for every label, and
+note any shared genre or instruments that might have influenced it.
+
+**Tempo, by tapping.** Estimate each song's BPM by tapping along, not with
+software. The relative tempo difference is:
+
+    |BPM1 - BPM2| / ((BPM1 + BPM2) / 2) x 100
+
+| Difference | Class |
+|---|---|
+| 8% or less | Close |
+| More than 8% and less than 25% | Neither |
+| 25% or more | Far |
+
+| Example | Difference | Class |
+|---|---|---|
+| 100 and 108 BPM | 7.7% | Close |
+| 100 and 115 BPM | 14.0% | Neither |
+| 100 and 125 BPM | 22.2% | Neither |
+| 100 and 130 BPM | 26.1% | Far |
+
+Dividing by the average makes the order of the songs irrelevant. It also means
+that "far" requires one song to be about 29% faster than the other, not 25%.
+Use unrounded values, and apply the same rule to every pair.
+
+**Uncertain tempos.** One listener may tap at 80 BPM and another at 160 for the
+same song. Record the estimate that feels most natural, any plausible half or
+double value, and whether the estimate is uncertain. If the alternative would
+change a pair's class, mark the pair *tempo uncertain*. It is then neither close
+nor far, but can still be one of the "other varied pairs".
+
+These categories are **one musician's judgements, used for sampling. They are
+not objective ground truth.**
+
+## 4. Features
+
+All four start from the **onset-strength curve** (spectral flux): at each
+moment, how much the spectrum has increased, averaged over frequency.
+
+| Feature | Definition | Main weakness |
+|---|---|---|
+| Tempo | log2(BPM) | Half-time and double-time errors |
+| Periodicity | Autocorrelation of the onset-strength curve | Ignores where a pattern starts and its direction in time |
+| Density | Onsets per second, and its variation between windows | Depends on the detection threshold |
+| IOI distribution | The gaps between detected onsets, mainly as *shape*: each gap divided by the clip's mean gap | Ignores order; one missed onset merges two gaps |
+
+Energy patterns are left out: onset strength already responds to energy
+changes, and loudness is not the same as musical accent.
+
+## 5. Do density and IOIs tell us different things?
+
+Only partly. For N+1 onsets filling a clip, the mean IOI is about 1 / density.
+**Using both density and mean IOI would count one fact twice.**
+
+Measuring IOIs in beats does not remove the link. It brings in tempo:
+
+    mean IOI in beats  ≈  (BPM / 60) / density
+
+Any two of tempo, density and mean beat-normalised IOI almost fix the third.
+
+What density cannot see is the **shape** of the distribution:
+
+| Rhythm | Density | Mean IOI | IOIs divided by their mean |
+|---|---|---|---|
+| 0.5, 0.5, 0.5, 0.5 s | about 2/s | 0.5 s | 1, 1, 1, 1 |
+| 0.25, 0.75, 0.25, 0.75 s | about 2/s | 0.5 s | 0.5, 1.5, 0.5, 1.5 |
+
+Equal density, different shape (Wasserstein distance 0.5 between the last
+column's distributions). So the plan is:
+
+- **Density** represents *how many* events there are.
+- **IOI shape**, each IOI divided by the clip's own mean IOI, represents *how
+  unevenly* they are spaced. It needs no tempo estimate, so a half- or
+  double-time error cannot affect it.
+
+**Decided (17 December 2026):** IOI shape is used in the main comparison. IOIs
+in seconds belong to the absolute-tempo set (section 6), and IOIs in beats are a
+secondary check only.
+
+The cost of this choice: dividing by the mean removes how long the gaps are, so
+shape alone cannot tell a busy clip from a sparse one. Density carries that.
+Shape is also still affected by missed or false onsets.
+
+We then test whether the features really differ on our recordings:
+
+1. Correlate the pairwise distances from density, mean IOI and IOI shape.
+   Density and mean IOI should agree closely, as a check on the code.
+2. Remove one feature at a time and see whether the rankings change.
+3. If density and IOI shape still give nearly the same ranking, report them as
+   one family rather than two pieces of evidence.
+
+Shared detection errors can also make them agree, because both use the same
+detected onsets.
+
+## 6. With and without tempo
+
+Removing the tempo column is **not** enough, because other features contain
+tempo. The same rhythm played faster has more onsets per second. So there are
+two parallel sets:
+
+| | Absolute-tempo set | Tempo-independent set |
+|---|---|---|
+| Tempo | log2(BPM) | left out |
+| Density | onsets per second | onsets per beat |
+| Periodicity | delay in seconds | delay in beats |
+| IOIs | seconds | divided by their mean |
+
+Example: 4 onsets/s at 120 BPM and 2.67 onsets/s at 80 BPM are both 2 onsets
+per beat.
+
+"Per beat" values depend on the tempo estimate. Every tempo is therefore checked
+by tapping, and the tempo-independent scores are recomputed at half and double
+tempo to see whether the conclusions hold.
+
+The pairs whose ranking changes most between the two sets are examined by
+listening. A pair ranked closer without tempo is a **difference between
+methods**, not evidence that the tempo-independent method is right.
+
+## 7. Representations and measures
+
+| Representation | Measure | Known trap |
+|---|---|---|
+| Summary vector | Euclidean, raw and standardised | Raw: the largest unit dominates |
+| Summary vector | Cosine, raw and standardised | Ignores magnitude; raw vectors all look alike |
+| Periodicity curve | Cosine after subtracting the mean | Sensitive to tempo differences |
+| IOI distribution | Wasserstein distance | Ignores order |
+
+The summary vector holds tempo (absolute set only), density, density variation
+and periodicity strength. Weights start equal and are then varied to test
+stability. They are not learned, because there is too little data.
+
+## 8. Analysis
+
+1. Rank all evaluation pairs under each method.
+2. Compare the rankings with Spearman correlation and nearest neighbours.
+   Pairs share recordings, so they are not independent: correlations are
+   descriptive, without ordinary p-values.
+3. Find the pairs the methods disagree on most, and trace the cause to a
+   feature, the scaling, the measure or a detection error.
+4. Test H2 and H3 (section 9), then compare with listeners (section 11).
+
+**Sanity checks, not evidence about perception**
+
+- *Known answers:* features are tested on synthetic audio.
+- *Same track:* clips A and B are compared. A large distance prompts a closer
+  look and is not automatically a failure, since sections of one song can
+  differ. Different songs may also be genuinely closer. This check is not used
+  to choose a "best" method.
+- *Speed change:* a time-stretched clip should stay close under the
+  tempo-independent set. Stretching can blur sharp sounds, so synthetic audio is
+  tested too.
+
+**Settings are frozen** before the evaluation recordings are analysed.
+
+## 9. Hypotheses
+
+The predictions are the researcher's own, written on 17 December 2026 before any
+recording was chosen. "How we test it" turns each into a rule fixed in advance.
+
+### H1: Tempo and rhythmic structure
+
+> I predict that excerpts with similar patterns of repetition and relative
+> accent placement will be identified as rhythmically similar even when their
+> tempos differ substantially, because I think the organisation of rhythmic
+> events matters more than their absolute speed. I'd be wrong if excerpts at
+> different tempos consistently receive lower similarity scores despite having
+> comparable relative rhythmic structures.
+
+**Issues**
+
+- *Identified by whom?* A tempo-independent method ignores tempo by design, so
+  its agreement would prove nothing. The real test is the **listeners' ratings**.
+- *Who says two structures are comparable?* If our own features decide, the
+  argument is circular. Pairs are labelled by ear before any scores exist,
+  ideally by a second musician too, working independently.
+- *Accent placement is not measured.* None of the four features identifies
+  accents. H1 is tested for repetition and spacing. The by-ear labels may
+  consider accents, but the algorithms' results cannot support that part.
+
+**How we test it.** Each pair falls into one of four groups:
+
+| | Close tempo | Far tempo |
+|---|---|---|
+| **Structure alike** | A | B |
+| **Structure different** | C | D |
+
+- *Main comparison, B against C.* If organisation matters more than speed, B
+  should be rated higher than C. H1 fails if B is rated the same or lower.
+- *Cost of tempo, A against B.* If A is rated higher, tempo still matters even
+  when structure is alike.
+- Close means a relative tempo difference of 8% or less, and far means 25% or
+  more (section 3). Pairs in between, labelled *unsure* or marked *tempo
+  uncertain* are left out of this test. Section 11 sets how many pairs of each
+  kind are rated.
+- *What this can show.* The same musical ear that defines "alike" is related to
+  what listeners are asked to rate. If B beats C, then listeners heard the
+  likeness that one musician heard, despite the tempo difference. It does not
+  prove that the two structures are objectively the same.
+- *For the algorithms:* does the tempo-independent periodicity curve match the
+  ratings better than the same curve in seconds?
+
+### H2: Feature scaling and similarity rankings
+
+> I predict that standardisation will change the closest-match rankings for a
+> substantial proportion of songs, because it will alter the relative influence
+> of tempo, density and periodicity in the distance calculation. I am uncertain
+> which feature will become most influential, and want to investigate that
+> through the results. I'd be wrong if most songs retain the same closest match
+> before and after standardisation.
+
+**Issues**
+
+- *"Substantial" needs a number.* "Wrong if most songs keep their match" implies
+  a line at one half.
+- *Influence needs care.* After standardisation, every feature contributes
+  **exactly the same average squared distance**, because each then has the same
+  variance. Measuring influence that way would always give a tie.
+
+**How we test it.** Compute each evaluation recording's closest match using Euclidean
+distance on the absolute-tempo summary vector, raw and then standardised.
+
+- Supported if **at least half** of the recordings change closest match.
+  Otherwise not supported.
+- Report how near the second-closest match was. A swap between near-ties means
+  little.
+- Measure influence by **leaving out one feature at a time** and counting how
+  many closest matches change.
+
+### H3: Density and IOI variation
+
+> I predict that rhythmic density and IOI variation will not have a consistent
+> relationship across all musical excerpts, because increased activity can come
+> from either regular subdivisions or irregular clusters of notes. I'd be wrong
+> if the dataset shows a consistent relationship between density and IOI
+> variation.
+
+**Issues**
+
+- *It predicts an absence, which a small sample cannot prove.* With 12
+  recordings, an observed correlation of 0 is compatible with true values from
+  roughly -0.57 to 0.57.
+- *Detection can create a false link.* Detectors merge sounds that are very
+  close together, which limits how irregular a busy clip can appear.
+
+**How we test it.** IOI variation is the standard deviation of the IOIs divided
+by their mean, which is the spread of the IOI shape. Equal gaps give 0, and
+alternating 0.25 and 0.75 s gives 0.5.
+
+- *Relationship:* Spearman correlation between density and IOI variation. It
+  counts as **consistent** (H3 wrong) if its size is at least 0.6 and the
+  direction holds when any one recording is removed.
+- *Reason:* the explanation predicts that busy songs come in both kinds. Among
+  the busier half, look for recordings both above and below the median IOI
+  variation, and confirm them by listening.
+- If no consistent relationship appears, report "none detected in this dataset",
+  not "there is none".
+
+## 10. Changes after freezing
+
+None yet. Record the date, the change, the reason, and whether any results had
+already been seen.
+
+## 11. Listening study
+
+This study is **exploratory**. It asks how 12 listeners judge 20 pairs, and its
+results cannot be generalised to all music or all listeners.
+
+### Design at a glance
+
+| | |
+|---|---|
+| Pairs rated | 20 of the 66 |
+| Participants | 12 |
+| Pairs per participant | 10 |
+| Ratings per pair | exactly 6, from different people |
+| Total ratings | 12 x 10 = 20 x 6 = **120** |
+
+### Selecting the 20 pairs
+
+Selection happens **before any feature or similarity score is computed for the
+evaluation songs**. It uses only the by-ear labels and tapped tempos from
+section 3.
+
+| Kind of pair | Number | Purpose |
+|---|---|---|
+| Similar rhythm, far tempo (group B) | 6 | Tests H1 |
+| Different rhythm, close tempo (group C) | 6 | Tests H1 |
+| Other varied pairs | 8, including at least 3 alike and close (group A) | Covers the rest of the range |
+
+Even numbers let each kind be shared equally between participants.
+
+1. Classify all 66 pairs, with a rationale for each, and sort them into these
+   kinds.
+2. Draw pairs **at random** within each kind, using a recorded random seed.
+3. Redraw until every song appears in **3 or 4** pairs. Twenty pairs have 40
+   places, so 8 songs appear three times and 4 songs appear four times.
+4. Save the list, the categories, the rationales and the seed before computing
+   any scores.
+
+If a kind has too few pairs, take all of them, fill the gap from "other", and
+record it. Do not relabel pairs to fill a quota. Pairs are never chosen or
+replaced because of computational results.
+
+### Assigning pairs to participants
+
+Participants are grouped in twos. For each two, the 20 pairs are split at
+random: one person gets 10, the other gets the remaining 10. Six different
+splits give every pair exactly 6 ratings.
+
+Each half contains 3 pairs from group B, 3 from group C and 4 others, and no song
+appears more than 3 times for one person. A trial run confirmed that this can be
+done. Each person hears their 10 pairs in a **different random order**, and which
+clip plays first is also random.
+
+If someone withdraws or is excluded, a new participant takes **the same list**,
+so that each pair keeps exactly 6 ratings.
+
+### The session
+
+Each person rates their 10 pairs. At about 47 seconds each (20 s, pause, 20 s,
+answer), this is about 8 minutes of listening, or 12 to 15 minutes in total.
+
+There are **no practice trials** and no separate practice songs. Everyone reads
+the same written instructions and can ask questions before starting, but hears no
+example pair.
+
+**Written instructions**
+
+> *You will hear 10 pairs of short musical excerpts. After each pair, please rate
+> how similar their **rhythms** are.*
+>
+> *By rhythm, we mean the timing and spacing of sounds in the music. Please focus
+> on this, and not on melody, lyrics, instruments, genre or how much you like the
+> music.*
+>
+> *Use any whole number from 1 to 7:*
+>
+> | 1 | 4 | 7 |
+> |---|---|---|
+> | Not at all rhythmically similar | Moderately similar | Extremely rhythmically similar |
+>
+> *There are no right or wrong answers. Please answer on your own. If anything is
+> unclear, ask before we begin.*
+
+The definition of rhythm is deliberately broad. Mentioning patterns, repetition,
+accents or speed would hint at what to listen for, and could produce H1's result
+artificially.
+
+- Clarification questions are answered **before** the first pair. Repeat or
+  rephrase the instructions without adding examples, and note any question asked.
+- Do not reveal the tempo hypothesis or tell people to ignore tempo. If asked
+  whether speed counts, say: "Judge the rhythm in whatever way feels natural to
+  you."
+- Participants answer independently, without discussing it or seeing others'
+  answers.
+- Clips are matched in loudness, with short fades, and played on headphones.
+- Afterwards, ask about musical training and which songs were familiar.
+- The researcher does not take part.
+
+**Exclusions, fixed now:** unfinished sessions, or the same answer for all 10
+pairs. Report how many were excluded and replaced.
+
+### Summarising the ratings
+
+- **Main result:** each pair's human score is the **average of its 6 ratings**.
+  Every headline comparison uses this score. Report the spread too.
+- **Secondary analysis, reported separately:** people hear different pairs, so a
+  generous rater lifts only some averages. Subtract each person's own average
+  first, and say whether the conclusions change. This never replaces the main
+  result.
+
+### How consistently do participants agree?
+
+Divide the six twos into three and three. Each group then has exactly 3 ratings
+of every pair. Correlate the two groups' averages, and repeat for all 10 possible
+divisions. Average these, then correct for the smaller groups with `2r / (1 + r)`:
+for example, r = 0.6 becomes 0.75.
+
+If listeners disagree with each other, no algorithm can match them well, so this
+is reported **before** any comparison.
+
+### Comparing algorithms with listeners
+
+1. For each method, take its similarity scores **for the same 20 pairs** and rank
+   them. Reverse the order for distances, where small means similar.
+2. Compute the **Spearman rank correlation** with the average ratings. It
+   compares order only, so it needs no equal steps on the 1 to 7 scale and no
+   shared units. Tied values receive their average rank.
+3. **Main comparison, fixed now:** the periodicity curve in beats against the
+   same curve in seconds. Only tempo treatment differs, so it matches H1. All
+   other method comparisons are exploratory.
+4. *Chance:* shuffle the song labels many times and see how often a correlation
+   this large appears (a Mantel-style test). This respects the fact that pairs
+   share songs.
+5. *Stability:* leave out one song at a time. If the better method changes, say
+   the result is unclear.
+6. **Baseline:** tempo alone. A method that does no better than tempo has not
+   shown that its extra detail helps.
+7. Examine the largest disagreements by listening.
+
+For H1, compare the average ratings of groups B and C, and show every pair rather
+than only the averages.
+
+### What 20 pairs can and cannot show
+
+- An observed correlation of 0.5 has a rough 95% range of **0.07 to 0.77**.
+- Even with no real relationship, chance alone gives values up to about 0.45 in
+  size 19 times out of 20.
+- Both figures assume independent pairs. These pairs share songs, so the true
+  uncertainty is probably larger.
+- In a simulation with invented data, this design identified the better of two
+  measures in 78% of runs. Small differences between methods are therefore not
+  evidence that one is better.
+- The pairs were chosen to include contrasts, so the correlations describe this
+  set, not all 66 pairs or music in general.
+- H1 rests on 6 pairs against 6, so one unusual pair can change the outcome.
+- **There are no practice trials, so first ratings may be less reliable.** People
+  may still be learning the task and settling on how to use the scale. Each
+  person's random order spreads this effect across pairs, but does not remove it:
+  12 of the 120 ratings are someone's first.
+- **Ratings may reflect more than rhythm.** Timbre, melody, genre and production
+  can influence people even when they are asked to focus on rhythm. Timbre is
+  not measured, so this cannot be ruled out. It matters most if pairs labelled
+  *alike* also tend to share a genre.
+
+### Before recruiting anyone
+
+Check each of these with the school, and get any approval in writing:
+
+- [ ] Whether the study needs approval, and from whom
+- [ ] Whether under-18s need a parent's or guardian's consent
+- [ ] Permission to play each recording to participants
+- [ ] Ethics rules of any competition, which may require approval *before* data
+      collection
+
+**Consent.** Explain the task, its length, what is stored and what may be
+published. People can refuse, or stop at any time, without giving a reason.
+
+**Anonymity.** Each person gets a random code, and no name is stored with the
+ratings. Consent forms stay in `data/private/` or on paper, never linked to
+codes. Participants keep their code, so they can ask for their data to be removed
+until analysis begins. With only 12 people, publish musical training in broad
+bands only.
+
+**Copyright.** Owning a track does not automatically include permission to play
+it to participants. Creative Commons tracks are the safest choice, subject to
+each licence's terms. Sessions are in person on one device, and clips are not
+sent out, hosted or uploaded to GitHub without appropriate permission.
+
+### If things do not go to plan
+
+| Situation | What we do |
+|---|---|
+| Fewer than 12 people | Stop at an even number, so every pair still has equal ratings: 10 people give 5 each, 8 give 4. Report the change |
+| Fewer than 8 people | Describe the ratings only, without comparing methods |
+| Some songs cannot be played | Replace them before pairs are selected |
+| No permission | Report Q1, H2 and H3. H1's listener test is marked untested |
+
+## 12. Limits
+
+- Results describe these recordings, not music in general.
+- Only rhythmic features are measured. Timbre, melody, genre and production are
+  outside the computational scope, but may influence listeners.
+- Pair categories come from one musician's ear and tapped tempos.
+- Features come from full mixes and cannot be assigned to an instrument.
+- Metre, downbeats and grouping are not estimated.
+- Listeners have no practice trials, so early ratings may include a learning
+  effect.
+- Listeners will be a convenience sample, probably of similar age and background.
+- A steady-tempo requirement excludes some kinds of music.

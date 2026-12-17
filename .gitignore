@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Audio must never be committed, wherever it is saved (any letter case)
+data/audio/
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[fF][lL][aA][cC]
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[aA][iI][fF][cC]
+*.[wW][mM][aA]
+*.[aA][lL][aA][cC]
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+
+# Consent forms and anything identifying study participants
+data/private/
