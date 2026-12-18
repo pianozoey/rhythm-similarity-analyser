@@ -86,6 +86,100 @@ spreads it across pairs but does not remove it. This is listed as a limitation.
 **State.** Hypotheses written before any recording was chosen. No features
 extracted, no similarity scores computed and no participants recruited.
 
+## 17 December 2026: dataset sources
+
+**Decisions (researcher)**
+
+- The core project uses openly licensed, full-mix music with genuine
+  performances, for both the computational analysis and the listening study.
+- Commercial songs are an optional, later, computational-only extension.
+- The researcher chooses songs by listening, not from published BPMs.
+- Hypotheses, pair design, participants and analysis are unchanged.
+- Tracks mixing live and programmed instruments are accepted. Fully programmed
+  tracks are not.
+
+**Background.** Public metadata from one catalogue (Incompetech) was searched
+earlier for possible starting points. Those suggestions came from descriptions
+and published BPMs only. Nobody had listened to them, and none is selected.
+
+**Reasons.** Open licences make permission for the study easier to establish, and
+lesser-known songs should reduce the effect of familiarity on ratings.
+
+## 17 December 2026: audio loading (Day 2, step 1)
+
+**Decisions (researcher)**
+
+- 22,050 Hz is the initial default. It stays configurable, to be compared with
+  44,100 Hz on development recordings.
+- The 0.25 stereo-cancellation warning is provisional.
+- Development recordings are obtained separately, before onset detection is
+  evaluated on music.
+
+**Observations.** Synthetic files only. An MP3 without a length header decoded
+1,105 samples (25 ms) late. A variable-bitrate one lost about two thirds of its
+audio with no error. Different decoders placed the same MP3 up to 13 ms apart.
+
+**Conclusion.** The loader rejects MP3s without that header, and all times refer
+to our own decoded audio. Details are in [audio_loading.md](audio_loading.md).
+This does not show how often real downloads have these problems.
+
+**Still to check.** Whether overall volume affects onset strength, using the
+calculation we implement.
+
+## 18 December 2026: onset strength and detection (Day 2, step 2)
+
+**Decisions (researcher).** 2,048-sample window, 128-sample hop, 128 mel bands,
+lag 4, all adjustable. 0.5 s of extra audio either side is analysed, keeping only
+onsets inside the clip. Peak-picking settings are set explicitly and reported in
+frames and milliseconds.
+
+**Observations (synthetic audio only)**
+
+- The curve matches librosa's to within 10^-6, and the picked frames are
+  identical.
+- Clicks were all found, but 4 to 11 ms late.
+- Two equal clicks merged up to 60 ms apart and separated at 80 ms.
+- Scaling by 0.1 or 0.01 changed nothing. At 0.001, a fixed floor took over and
+  the curve changed; this is now flagged.
+- A steady tone gave dozens of onsets from a near-zero curve, because the curve
+  is scaled to the clip's own maximum.
+- Without extra audio, sustained noise gave a false onset 70 ms into the clip.
+  With it, there was none.
+
+**Conclusion.** The code does what its maths says. These results do not show how
+well onsets are detected in real music. The late bias and the merging limit
+apply to these synthetic clicks.
+
+**Open decision.** How to handle clips whose curve is weak everywhere. Details are
+in [onset_detection.md](onset_detection.md).
+
+## 18 December 2026: absolute onset-strength minimum
+
+**Decisions (researcher)**
+
+- The raw curve in dB per band is the primary output. The 0-1 scaled curve is
+  for peak picking and plots.
+- An optional minimum in dB per band is added. It is unset until development
+  recordings have been inspected.
+- No timing correction and no window change yet.
+
+**Observations (synthetic audio only).** A steady tone produced over 10 onsets
+with no minimum and none with a test minimum of 0.1 dB. Rejected weak peaks no
+longer block a stronger onset that follows within the wait.
+
+**Conclusion.** This adds a way to require a real rise. It does not say what the
+right minimum is for music.
+
+## 18 December 2026: four development recordings
+
+**Decision (researcher).** The development allowance rises from up to 3 to up
+to 4 recordings (protocol version 1.2, section 3). Four recordings were chosen
+to cover different onset-detection weaknesses: clear live drums, a soft acoustic
+song, a dense distorted mix, and fast busy subdivisions. They are used for
+development and manual validation only, never in the evaluation dataset, the 66
+pairs or the listening study. The questions, hypotheses and listening-study
+design are unchanged.
+
 ## Template
 
 **Question or hypothesis.** / **Set-up.** / **Observations.** /

@@ -1,19 +1,27 @@
 # Research protocol
 
-**Version 1.0, approved by the researcher on 17 December 2026.** Day 1 is
-complete. No recordings have been chosen or analysed, and the analysis settings
-are not frozen yet. Once they are, any change goes in section 10.
+**Version 1.2, for review (18 December 2026).** Version 1.0 was approved at the
+end of Day 1. Version 1.1 changed where recordings come from. Version 1.2 allows
+up to 4 development recordings instead of 3 (section 3). Neither changes the
+questions, hypotheses, listening-study design or analysis. No recordings have been chosen or
+analysed, and the analysis settings are not frozen yet. Once they are, any change
+goes in section 10. Items marked **[decide]** are open.
 
 ## 1. Questions
+
+**Central question:** Which mathematical representations of musical rhythm best
+correspond to human judgements of rhythmic similarity?
+
+It is answered in two parts.
 
 **Q1, computational:** How do the choice of rhythmic features, representation
 and similarity measure change which musical excerpts are judged similar, and why?
 
-**Q2, perceptual:** Which mathematical representations correspond most closely
-to listeners' ratings of rhythmic similarity?
+**Q2, perceptual:** Which of those representations correspond most closely to
+listeners' ratings?
 
-Both are planned core parts. Q1 is designed to stand alone if recruitment or
-permission for Q2 fails. In that case, no claim is made about perception.
+Both are planned core parts. Q1 is designed to stand alone if the listening study
+for Q2 cannot go ahead. In that case, no claim is made about perception.
 
 ## 2. Terms
 
@@ -29,10 +37,11 @@ permission for Q2 fails. In that case, no claim is made about perception.
 
 - **12 evaluation songs**, giving 12 x 11 / 2 = **66 pairs**. They are not
   analysed until settings are frozen. Quality and diversity come first.
-- **Up to 3 additional development songs**, kept separate from the evaluation
-  songs throughout. They are used to test the feature-extraction pipeline and
-  practise the analysis. They are never part of the 66 pairs or the listening
-  study.
+- **Up to 4 additional development songs**, kept separate from the evaluation
+  songs throughout. They are used for development and manual validation: to test
+  the feature-extraction pipeline, to check detections by ear against the
+  audio, and to practise the analysis. They are never part of the 12-song
+  evaluation dataset, the 66 pairs or the listening study.
 - Development songs may be used to fix errors and to choose settings by **how
   accurately onsets and tempo are detected**, checked by hand. They must not be
   used to choose settings because the similarity results look favourable.
@@ -48,11 +57,25 @@ permission for Q2 fails. In that case, no claim is made about perception.
 
 A recording is suitable if:
 
-- it was lawfully obtained (purchased download, own CD where copying is
-  permitted, or Creative Commons), with no stream ripping or DRM removal;
-- it is a full musical mix with a reasonably steady tempo in the clips;
-- it adds variety in genre, instrumentation, tempo or rhythmic character;
-- for evaluation recordings, we are cleared to play it to participants (section 11).
+- it is **openly licensed**, and its own licence has been checked on its source
+  page;
+- its use in the participant study has been checked **separately** (section 11);
+- it is a full musical mix, not a drum loop, isolated beat or sound effect;
+- it contains genuine musical performance. Tracks that mix live playing with
+  programmed instruments are accepted, live recordings are preferred, and fully
+  programmed tracks are left out. Each is recorded as *live*, *mixed*,
+  *programmed* or *unknown*, with the evidence. An *unknown* track is used only if
+  no better option is found, and is reported as unknown;
+- it has a reasonably steady tempo in the clips;
+- it adds variety in rhythmic organisation, tempo, genre or instrumentation.
+
+The researcher chooses the songs by listening. A published BPM or genre label can
+suggest what to listen to, but is never the only reason to choose a song. The
+steps are in [dataset_selection.md](dataset_selection.md).
+
+**[decide]** If many songs come from one artist or catalogue, shared production
+could make them seem alike. The proposal is no more than 6 of the 12 from one
+artist.
 
 The set should include tracks with similar tempos but different rhythms, and
 tracks that feel related at different tempos. H1 cannot be tested without both
@@ -494,13 +517,23 @@ than only the averages.
 
 ### Before recruiting anyone
 
-Check each of these with the school, and get any approval in writing:
+This is an independent personal project, so the researcher is responsible for
+checking each of these:
 
-- [ ] Whether the study needs approval, and from whom
-- [ ] Whether under-18s need a parent's or guardian's consent
-- [ ] Permission to play each recording to participants
-- [ ] Ethics rules of any competition, which may require approval *before* data
-      collection
+**Participants**
+
+- [ ] A short written consent form is ready
+- [ ] A parent or guardian also consents for anyone under 18
+- [ ] Everyone knows that taking part is voluntary
+- [ ] If the study may later be submitted somewhere with ethics rules, those rules
+      have been checked *before* data collection
+
+**Recordings**
+
+- [ ] Each recording's licence has been checked on its own source page
+- [ ] Use in the participant study has been checked separately and recorded as
+      *yes*. Recordings marked *no* or *unclear* are not played
+- [ ] The credit line for each recording is ready
 
 **Consent.** Explain the task, its length, what is stored and what may be
 published. People can refuse, or stop at any time, without giving a reason.
@@ -511,10 +544,20 @@ codes. Participants keep their code, so they can ask for their data to be remove
 until analysis begins. With only 12 people, publish musical training in broad
 bands only.
 
-**Copyright.** Owning a track does not automatically include permission to play
-it to participants. Creative Commons tracks are the safest choice, subject to
-each licence's terms. Sessions are in person on one device, and clips are not
-sent out, hosted or uploaded to GitHub without appropriate permission.
+**Copyright.** Two questions are kept apart for every recording:
+
+1. *What is its licence?* This is a fact recorded from the source page.
+2. *Does that licence, or separate permission, cover this study?* The study
+   copies the track, cuts 20-second clips, matches loudness, adds fades, and plays
+   the clips to participants.
+
+Giving credit is a condition of most open licences. **It does not grant
+permission by itself.** The checks are listed in
+[dataset_selection.md](dataset_selection.md).
+
+Credits are shown after the session, so that names and titles do not influence
+ratings. Sessions are in person on one device. Clips are not sent out, hosted or
+uploaded to GitHub, even where a licence would allow it.
 
 ### If things do not go to plan
 
@@ -523,7 +566,7 @@ sent out, hosted or uploaded to GitHub without appropriate permission.
 | Fewer than 12 people | Stop at an even number, so every pair still has equal ratings: 10 people give 5 each, 8 give 4. Report the change |
 | Fewer than 8 people | Describe the ratings only, without comparing methods |
 | Some songs cannot be played | Replace them before pairs are selected |
-| No permission | Report Q1, H2 and H3. H1's listener test is marked untested |
+| The study cannot go ahead | Report Q1, H2 and H3. H1's listener test is marked untested |
 
 ## 12. Limits
 
@@ -537,3 +580,10 @@ sent out, hosted or uploaded to GitHub without appropriate permission.
   effect.
 - Listeners will be a convenience sample, probably of similar age and background.
 - A steady-tempo requirement excludes some kinds of music.
+
+## 13. Optional future extension
+
+Commercial songs the researcher knows well could later be analysed as separate
+**computational case studies**, if time permits. They are not a deliverable. They
+would not join the 12 songs, the 66 pairs or the listening study, and their
+results would be reported separately.

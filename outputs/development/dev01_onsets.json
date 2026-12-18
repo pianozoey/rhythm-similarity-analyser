@@ -1,0 +1,160 @@
+{
+  "recording_id": "dev01",
+  "clip": {
+    "source": {
+      "file_name": "Pachyderm_-_02_-_Drift_Away_instrumental.mp3",
+      "sha256": "f9df214688ec3186f60925135c214920d1c63941002d44c9696050c2e545d200",
+      "format": "MP3",
+      "subtype": "MPEG_LAYER_III",
+      "sample_rate": 44100,
+      "channels": 2,
+      "n_frames": 12171600,
+      "duration_s": 276.0,
+      "mp3_encoder_delay": 576
+    },
+    "clip": {
+      "start_frame": 3836700,
+      "n_source_frames": 882000,
+      "start_s": 87.0,
+      "duration_s": 20.0
+    },
+    "output": {
+      "sample_rate": 22050,
+      "n_samples": 441000,
+      "channels": 1,
+      "downmix": "mean of channels",
+      "resampler": "soxr_hq"
+    },
+    "decoder": {
+      "soundfile": "0.14.0",
+      "libsndfile": "1.2.2"
+    },
+    "analysis_segment": {
+      "start_s": 86.5,
+      "n_samples": 463050,
+      "context_requested_s": 0.5,
+      "context_before_s": 0.5,
+      "context_after_s": 0.5,
+      "boundary_warnings": []
+    },
+    "diagnostics": {
+      "peak": 0.576885998249054,
+      "full_scale_fraction": 0.0,
+      "cancellation_ratio": 0.9520191367044138,
+      "longest_quiet_s": 0.0
+    },
+    "warnings": []
+  },
+  "onsets": {
+    "n_onsets": 40,
+    "times_in_clip_s": [
+      0.09210884353741733,
+      2.199319727891151,
+      2.8494784580498873,
+      3.8885714285714243,
+      4.532925170068026,
+      4.8696145124716566,
+      5.223718820861677,
+      5.542993197278918,
+      6.280226757369618,
+      6.59369614512471,
+      7.267074829931971,
+      7.597959183673467,
+      7.934648526077098,
+      8.288752834467118,
+      10.610748299319724,
+      10.930022675736964,
+      11.620816326530615,
+      11.986530612244906,
+      12.154875283446714,
+      12.491564625850344,
+      12.642494331065762,
+      12.984988662131514,
+      13.693197278911569,
+      14.38399092970522,
+      14.732290249433106,
+      14.912244897959184,
+      15.219909297052155,
+      15.365034013605438,
+      15.695918367346934,
+      16.40412698412699,
+      17.089115646258506,
+      17.460634920634917,
+      17.63478458049886,
+      17.948253968253965,
+      18.09337868480725,
+      18.43006802721088,
+      18.819002267573694,
+      18.940907029478453,
+      19.109251700680275,
+      19.741995464852607
+    ],
+    "excerpt_start_s": 87.0,
+    "excerpt_end_s": 107.0,
+    "curve_min": 0.006738252937793732,
+    "curve_max": 21.205936334125,
+    "n_below_minimum": 0,
+    "settings": {
+      "sample_rate": 22050,
+      "n_fft": 2048,
+      "hop_length": 128,
+      "n_mels": 128,
+      "lag": 4,
+      "top_db": 80.0,
+      "amin": 1e-10,
+      "pre_max_s": 0.03,
+      "post_max_s": 0.0,
+      "pre_avg_s": 0.1,
+      "post_avg_s": 0.1,
+      "wait_s": 0.03,
+      "delta": 0.07,
+      "min_strength_db": null,
+      "frame_spacing_ms": 5.804988662131519,
+      "window_ms": 92.87981859410431,
+      "lag_ms": 23.219954648526077,
+      "time_shift_frames": 12,
+      "peak_picking": {
+        "pre_max": {
+          "frames": 5,
+          "ms": 29.024943310657598
+        },
+        "post_max": {
+          "frames": 1,
+          "ms": 5.804988662131519
+        },
+        "pre_avg": {
+          "frames": 17,
+          "ms": 98.68480725623583
+        },
+        "post_avg": {
+          "frames": 18,
+          "ms": 104.48979591836735
+        },
+        "wait": {
+          "frames": 5,
+          "ms": 29.024943310657598
+        }
+      },
+      "min_separation": {
+        "frames": 6,
+        "ms": 34.82993197278911
+      },
+      "fixed": {
+        "window": "hann",
+        "center": true,
+        "pad_mode": "constant",
+        "spectrogram_power": 2.0,
+        "fmin_hz": 0.0,
+        "fmax": "sample_rate / 2",
+        "mel_scale": "slaney",
+        "mel_norm": "slaney",
+        "db_reference": 1.0,
+        "aggregate": "mean over mel bands",
+        "normalisation": "(x - min) / (max - min), min and max over the clip's frames",
+        "peak_method": "greedy, earliest first (librosa's rule, written out here)"
+      },
+      "librosa": "1.1.0"
+    },
+    "warnings": []
+  }
+}
