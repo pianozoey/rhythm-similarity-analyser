@@ -5,6 +5,8 @@ For each recording this script:
 
 1. loads the selected 20-second excerpt with the existing loader, unchanged;
 2. runs onset detection with the default ``OnsetSettings``, unchanged;
+   the plots and onset files made before 18 December 2026's change of default
+   used BASELINE (post_max_s = 0), and the plot title records post_max;
 3. saves a plot of the waveform and the raw onset-strength curve, with the
    detected onsets marked, and the onset results as JSON;
 4. writes ``data/metadata/development_recordings.csv`` if it does not exist yet.
@@ -138,7 +140,8 @@ def plot(rec: dict, clip, strength, onsets, path: Path) -> None:
     ax_w.set_ylabel("Amplitude (mono)")
     ax_w.set_title(
         f"{rec['recording_id']}: {rec['artist']}, \"{rec['title']}\"  "
-        f"({len(onsets.times_s)} onsets, default settings; grey = extra audio "
+        f"({len(onsets.times_s)} onsets, default settings, post_max "
+        f"{1000 * strength.settings.post_max_s:.0f} ms; grey = extra audio "
         f"outside the excerpt, red = detected onsets)", fontsize=10)
 
     ax_c.plot(strength.times_s, strength.values, color="#2c3e50", lw=0.7)

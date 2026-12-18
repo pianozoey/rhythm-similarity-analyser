@@ -54,7 +54,7 @@ their meaning when the hop changes, and the frames used are recorded.
 | `lag` | 4 frames | 4 | 23.2 ms |
 | `top_db`, `amin` | 80 dB, 10^-10 | | |
 | `pre_max` | 0.03 s | 5 | 29.0 ms |
-| `post_max` | 0 s | 1 | 5.8 ms |
+| `post_max` | 0.03 s (0 s before 18 December 2026) | 6 | 34.8 ms: the frame and the next 5 (29 ms ahead) |
 | `pre_avg` | 0.10 s | 17 | 98.7 ms |
 | `post_avg` | 0.10 s | 18 | 104.5 ms |
 | `wait` | 0.03 s | 5 | 29.0 ms |
@@ -65,8 +65,10 @@ their meaning when the hop changes, and the frames used are recorded.
 own frames, so a loud event in the extra audio cannot set the scale. Frames are
 visited in order. Frame n is an onset if it:
 
-- equals the max of frames n-5 ... n (29 ms back, nothing ahead, because
-  `post_max` = 1 frame means n only);
+- equals the max of frames n-5 ... n+5 (29 ms back and 29 ms ahead, because
+  `post_max` = 6 frames means n ... n+5). Before 18 December 2026 it looked
+  back only: `post_max` was 1 frame, meaning n only (see "Forward-looking peak
+  comparison" below);
 - is at least 0.07 above the mean of frames n-17 ... n+17 (about 99 ms either
   side);
 - is at least `min_strength_db` on the raw curve, if a minimum is set;
@@ -76,10 +78,12 @@ A frame that fails the minimum is treated like one that fails the other rules:
 it does not start the 6-frame wait. If weak peaks were removed *after* picking
 instead, a rejected rise could still block a strong onset up to 35 ms later.
 The rule is written out in `pick_peaks` for this reason. A test confirms that,
-with no minimum, it picks exactly the same frames as librosa.
+with no minimum, it picks exactly the same frames as librosa given the same
+settings. librosa's own default `post_max` is 0, so the default here differs
+from librosa's `onset_detect` in that one setting.
 
 The window ranges stop one frame short of `n + post`. With librosa's default hop
-of 512 the same seconds give 1, 1, 4, 5 and 1 frames. At 44,100 Hz, use
+of 512 the same seconds give 1, 2, 4, 5 and 1 frames. At 44,100 Hz, use
 `n_fft=4096, hop_length=256` to keep the same durations.
 
 ## Clip edges
@@ -96,15 +100,16 @@ appeared exactly 70 ms into the clip, the first frame after the padding. With
 
 | Check | Result |
 |---|---|
-| Clicks at 60 to 180 BPM, 1,000 Hz, light noise | All found, none extra. **Always late**, by 4 to 11 ms (mean about 8 ms) |
-| Two equal clicks | Merged when 60 ms apart or less, separate at 80 ms |
+| Clicks at 60 to 180 BPM, 1,000 Hz, light noise | All found, none extra. **Always late**: by 20 to 27 ms (mean about 24 ms, sd 1.7) with the default; by 4 to 11 ms (mean about 8 ms, sd 1.8) with BASELINE |
+| Two equal clicks | Merged when 60 ms apart or less, separate at 70 ms and more, with either setting |
 | Steady tone | Curve below 0.01 dB per band, but **dozens of onsets** (see below) |
-| Low clicks cut off abruptly at 100 ms | Extra onsets about 130 ms after each click |
+| Low clicks cut off abruptly at 100 ms | Extra onsets about 130 ms after each click (measured with BASELINE) |
 | Gain 0.1 and 0.01 | Same curve (within 10^-5) and identical onset times |
 
 **Late detections.** The bias is not corrected. Correcting it would fit a
-constant to one kind of synthetic click. It cancels in IOIs, but not when
-comparing with hand-marked onsets.
+constant to one kind of synthetic click. On clicks it is nearly constant, so it
+cancels in IOIs, but not when comparing with hand-marked onsets. On music the
+default's delay varies from onset to onset; see "Timing cost" below.
 
 **Merging.** The 35 ms `wait` is not the main limit. A second equal click raises
 a 93 ms window that already contains the first by only about 3 dB. Short IOIs
@@ -134,8 +139,147 @@ gives a small value.
 - With a test value of 0.1 dB, the steady tone gave no onsets. Clicks peak at
   about 30 dB. Neither says where music falls.
 
-## Known limits, unchanged
+## Forward-looking peak comparison (default since 18 December 2026)
 
-- **Late by 4 to 11 ms** on synthetic clicks. Not corrected.
+**Status.** Adopted as the default on 18 December 2026, after the researcher
+reviewed the comparison below. `OnsetSettings()` now has `post_max_s = 0.03`.
+The earlier default is kept as `BASELINE` in
+`src/rhythm_similarity/onset_configs.py`. Its results are kept too, and were all
+made with `BASELINE`: the development plots and onset files in
+`outputs/development/`, the listening review in
+`data/annotations/detection_review.csv`, and the comparison files in
+`outputs/development/post_max_test/`.
+
+**The change.** `post_max_s` goes from 0 to 0.03 s, which is 6 frames: a frame
+must now be at least as high as the next 5 frames (29 ms), as well as the
+previous 5. Nothing else changes: the curve, `delta`, the averaging windows, the
+35 ms minimum gap and the unset `min_strength_db` all stay as they are. The
+curve does not depend on `post_max`, so features computed from the curve alone
+are identical under both.
+
+### Why it was introduced
+
+The development recordings were checked by ear, in regions flagged from the
+plots (`data/annotations/detection_review.csv`). Some attacks heard as one
+produced two detections exactly 35 ms apart (**Type 1**). On the curve, each was
+a single rise lasting more than 6 frames. With `post_max = 0` a frame only has
+to beat the frames before it, so the detector fired early on the rise, waited
+its 35 ms, and fired again while the curve was still climbing. Requiring the
+frame to beat the next 29 ms too leaves only the top of the peak. This targets
+how the duplicate arises; it was not tuned to the counts.
+
+### What it removes
+
+On the four development excerpts it removed exactly these five detections and
+no others, and added none:
+
+| Recording | Pair heard as one attack | Kept with the new default |
+|---|---|---|
+| dev03 Catharsy, "Drift" | 1:48.762 / 1:48.797 | 1:48.797 |
+| dev03 | 1:50.933 / 1:50.968 | 1:50.979 |
+| dev03 | 1:51.612 / 1:51.647 | 1:51.653 |
+| dev03 | 1:53.127 / 1:53.162 | 1:53.162 |
+| dev04 Freak Fandango Orchestra, "No means no" | 0:47.925 / 0:47.960 | 0:47.960 |
+
+Every other region checked by ear kept the same detections, shifted slightly
+later. That includes all genuine close attacks (116 to 168 ms apart) and all
+weak attacks confirmed as real. Counts: dev01 40 to 40, dev02 97 to 97, dev03
+115 to 111, dev04 86 to 85.
+
+### Timing cost
+
+Each onset is now dated at the top of its curve peak, not partway up the rise.
+
+| | BASELINE | Default (`post_max_s = 0.03`) |
+|---|---|---|
+| Synthetic clicks, 96 at four tempos | 3.9 to 11.3 ms late, mean 7.8, sd 1.8 | 20.3 to 26.9 ms late, mean 23.8, sd 1.7 |
+| Development recordings, shift from baseline | | 0 to 29 ms later, mean 12.3 ms |
+
+The merging limit on equal clicks (60 ms merge, 70 ms separate) is unchanged.
+
+**What this means for IOIs.** A constant delay cancels in IOIs. On clicks the
+extra delay is nearly constant, so their IOIs are unaffected. On music it is
+not: how far an onset moves depends on how long its rise lasts (0 to 5 frames),
+so IOIs change by different amounts. Measured on the development excerpts, with
+the five removals separated out:
+
+- The timing shift alone changed IOI variation by at most 0.007 (about 1%) and
+  the IOI-shape distribution by a Wasserstein distance of 0.009 to 0.023.
+  Distances between different recordings were 0.107 to 0.315.
+- Removing the five duplicates changed more. In dev03, IOI variation fell from
+  0.539 to 0.502 in all (-0.037): removing the four duplicates accounts for
+  0.539 to 0.508 (-0.030), and the timing shift for the remaining -0.007. That
+  is mainly a correction of known errors, not a timing artefact.
+- Periodicity (autocorrelation of the curve) and density were unchanged or
+  changed only by the removed onsets.
+
+The details are in "Downstream sensitivity" below. Absolute onset times are now
+about 24 ms late on clicks instead of 8 ms. That matters only when comparing with
+an external reference, such as hand-marked onsets. Neither the rising edge nor
+the peak is known to be closer to where a listener places the attack: that needs
+onsets marked by ear across a whole stretch.
+
+### Why Type 2 duplicates remain
+
+In "She Dreams in Blue", eight attacks heard as one gave two detections 35 to 93
+ms apart (**Type 2**). Here the curve falls to 6 to 36 percent of the first peak
+(about 85 percent in two cases) and rises again: there are two separate bursts of
+spectral change, such as a pick noise and then the string, or one string after
+another in a strum. Each is its own peak, so the forward comparison keeps both.
+
+They are left unresolved because the curve cannot tell them apart from genuine
+close attacks. Real attacks 116 ms apart in "No means no" show the same deep dip.
+Only the gap separates them, with duplicates up to 93 ms and real attacks from
+116 ms, and that margin rests on eight examples in one acoustic song. A longer
+minimum gap would also set a hard floor on IOIs. Any fix is a separate decision.
+
+### Downstream sensitivity (provisional features)
+
+Computed by `scripts/sensitivity_post_max.py` on the four development
+recordings, with provisional feature definitions (the feature step is not built
+yet): density, density variation in 2 s windows, IOI variation and IOI shape as
+in the protocol, and periodicity strength as the highest autocorrelation between
+0.2 and 2.0 s.
+
+| Feature | Largest change on one recording | Rankings of the 6 recording pairs |
+|---|---|---|
+| Periodicity curve and strength | none (identical) | unchanged |
+| Density | -3.5% (dev03, removed onsets) | unchanged |
+| IOI variation | -6.8% (dev03, mostly removed onsets) | one swap, caused by dev03's corrected value |
+| IOI shape (Wasserstein) | 0.052 within dev03 | one swap of a near tie (0.107 against 0.110) |
+| Density variation (2 s windows) | -5.8% (dev04) | several swaps; differences between recordings are small |
+| Standardised summary vector | follows density variation | one pair moved from 5th to 3rd |
+
+Three things drive the ranking changes. Option 1 moved dev03's IOI variation by
+0.037 (0.030 of it from removing duplicates), about the size of the smallest
+difference between recordings (0.036). Some pairs were nearly tied. And in density variation, one
+onset more or less in a 2 s window shifts that window by 0.5 onsets per second.
+Standardising over four recordings also magnifies small differences. So
+detection errors of this size can reorder close pairs. That is a reason to
+treat near ties cautiously in the main analysis whatever the setting, not a
+problem specific to this change.
+
+### Limits of this validation
+
+- **Four recordings, one excerpt each.** They cover clear drums, a soft acoustic
+  song, a dense distorted mix and fast subdivisions, but not every kind of music
+  in the evaluation set.
+- **Only flagged regions were checked by ear.** These were chosen from the plots,
+  so overall precision and recall are unknown, and duplicates or misses elsewhere
+  were not looked for.
+- **No onset times were marked by ear across a whole stretch,** so the timing
+  cost cannot be compared with where listeners hear attacks.
+- **The judgements come from one listener,** the researcher, using Sonic
+  Visualiser. Whether it removes the 576-sample MP3 start delay was not checked.
+- **The Type 1 count is small:** five cases, four in one recording.
+
+## Known limits
+
+- **Late by 20 to 27 ms** on synthetic clicks with the default (4 to 11 ms with
+  `BASELINE`), and by a varying amount on music. Not corrected.
+- **Type 2 duplicates are unresolved.** One attack heard as one can still give
+  two detections 35 to 93 ms apart when its curve has two separate peaks (eight
+  cases in "She Dreams in Blue"). They cannot be told apart from genuine close
+  attacks on the curve; see "Why Type 2 duplicates remain".
 - **Equal onsets 60 ms apart or less merge**, mainly because of the 93 ms window.
   The window is unchanged until development recordings have been inspected.

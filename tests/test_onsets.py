@@ -60,8 +60,10 @@ def test_curve_and_peaks_match_librosa_without_context(tmp_path):
         y=samples, sr=22050, n_fft=2048, hop_length=128, lag=4, fmax=11025
     )
     np.testing.assert_allclose(strength.values, expected, atol=1e-4)
+    # librosa's defaults except post_max, which is 0.03 s here (6 frames).
     frames = librosa.onset.onset_detect(
-        onset_envelope=expected, sr=22050, hop_length=128
+        onset_envelope=expected, sr=22050, hop_length=128,
+        post_max=0.03 * 22050 // 128 + 1,
     )
     np.testing.assert_allclose(onsets.times_s, frames * FRAME_S, atol=1e-9)
 
@@ -70,23 +72,25 @@ def test_peak_settings_are_reported_in_frames_and_milliseconds():
     described = OnsetSettings().describe(22050)
     frames = {name: v["frames"] for name, v in described["peak_picking"].items()}
     # floor(seconds * 22050 / 128), plus 1 for the "post" windows
-    assert frames == {"pre_max": 5, "post_max": 1, "pre_avg": 17, "post_avg": 18,
+    assert frames == {"pre_max": 5, "post_max": 6, "pre_avg": 17, "post_avg": 18,
                       "wait": 5}
     assert described["peak_picking"]["pre_avg"]["ms"] == pytest.approx(98.68, abs=0.01)
     assert described["min_separation"] == {"frames": 6, "ms": pytest.approx(34.83, abs=0.01)}
     assert described["window_ms"] == pytest.approx(92.88, abs=0.01)
     assert described["lag_ms"] == pytest.approx(23.22, abs=0.01)
-    # librosa's default hop gives its own defaults, as in onset_detect.
+    # librosa's default hop gives onset_detect's own defaults, except post_max:
+    # 0.03 s here, 0 s in librosa.
     old = OnsetSettings(hop_length=512).peak_frames(22050)
-    assert old == {"pre_max": 1, "post_max": 1, "pre_avg": 4, "post_avg": 5, "wait": 1}
+    assert old == {"pre_max": 1, "post_max": 2, "pre_avg": 4, "post_avg": 5, "wait": 1}
 
 
 @pytest.mark.parametrize("hop", [64, 100, 128, 300, 512])
 def test_frame_conversion_follows_librosa_exactly(hop):
     # The rule onset_detect uses for its own defaults, written out by hand.
+    # post_max is 0.03 s here; librosa's own default is 0 s.
     expected = {
         "pre_max": 0.03 * 22050 // hop,
-        "post_max": 0.00 * 22050 // hop + 1,
+        "post_max": 0.03 * 22050 // hop + 1,
         "pre_avg": 0.10 * 22050 // hop,
         "post_avg": 0.10 * 22050 // hop + 1,
         "wait": 0.03 * 22050 // hop,
@@ -125,9 +129,12 @@ def test_known_clicks_are_all_found_slightly_late(tmp_path, tempo):
     true = true[(true >= onsets.excerpt_start_s) & (true < onsets.excerpt_end_s)]
     assert len(onsets.times_s) == len(true)
     errors = onsets.times_s - true
-    # Measured, not designed: detections fall 0 to 2 frames after the click.
-    assert np.all(errors >= 0)
-    assert np.all(errors <= 2 * FRAME_S + 0.001)
+    # Measured, not designed: with the default post_max_s = 0.03, detections
+    # fall 20 to 27 ms (3.5 to 4.6 frames) after the click, with a spread of
+    # about 1.7 ms. The earlier BASELINE (0 to 2 frames late) is checked in
+    # test_onset_configs.py.
+    assert np.all(errors >= 3 * FRAME_S)
+    assert np.all(errors <= 5 * FRAME_S + 0.001)
 
 
 # --- Steady tones ----------------------------------------------------------
@@ -218,7 +225,9 @@ def test_only_onsets_inside_the_clip_are_kept(tmp_path):
     audio = synthesise(OnsetSequence((0, 0.4, 1.5)))
     strength, onsets = analyse(tmp_path, audio, start_s=0.8, end_margin_s=0.1)
     assert strength.times_s[0] < 0.5 < onsets.excerpt_start_s
-    assert onsets.times_in_clip_s[0] == pytest.approx(0.1, abs=2 * FRAME_S)
+    # Within the measured delay of the default settings (up to 5 frames late).
+    assert onsets.times_in_clip_s[0] == pytest.approx(0.1 + 2.5 * FRAME_S,
+                                                      abs=2.5 * FRAME_S)
     assert np.all(onsets.times_s >= onsets.excerpt_start_s)
 
 
@@ -313,12 +322,15 @@ def make_strength(values, **settings):
 
 def test_a_rejected_weak_peak_does_not_hide_a_strong_one():
     # A weak bump at frame 40, then a strong one 3 frames (17 ms) later,
-    # inside the 5-frame wait that follows any accepted onset.
+    # inside the 5-frame wait that follows any accepted onset. Uses the
+    # BASELINE post_max of 0: the default's forward look would already prefer
+    # the strong bump, which would hide what this test checks.
     values = np.zeros(120)
     values[40] = 2.0  # 0.2 after scaling: passes the neighbour rules
     values[43] = 10.0
-    assert detect_onsets(make_strength(values)).times_s.tolist() == [40 * FRAME_S]
-    onsets = detect_onsets(make_strength(values, min_strength_db=3.0))
+    no_min = make_strength(values, post_max_s=0.0)
+    assert detect_onsets(no_min).times_s.tolist() == [40 * FRAME_S]
+    onsets = detect_onsets(make_strength(values, post_max_s=0.0, min_strength_db=3.0))
     assert onsets.times_s.tolist() == [43 * FRAME_S]
     assert onsets.strengths.tolist() == [10.0]
     assert onsets.n_below_minimum == 1

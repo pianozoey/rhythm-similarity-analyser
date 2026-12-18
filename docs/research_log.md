@@ -180,6 +180,57 @@ development and manual validation only, never in the evaluation dataset, the 66
 pairs or the listening study. The questions, hypotheses and listening-study
 design are unchanged.
 
+## 18 December 2026: forward-looking peak comparison (Option 1), proposed
+
+**Question.** Does requiring an onset to be the top of its curve peak
+(`post_max_s` 0 to 0.03 s) remove duplicate detections without losing real
+attacks, and does it change downstream features materially?
+
+**Set-up.** Baseline and proposed settings on the four development excerpts,
+using one onset-strength curve for both. Compared against the researcher's
+listening verdicts in `data/annotations/detection_review.csv`, on synthetic
+clicks, and on provisional density, IOI and periodicity features.
+Scripts: `compare_post_max.py`, `synthetic_post_max.py`,
+`sensitivity_post_max.py`. Results: `outputs/development/post_max_test/`.
+
+**Observations.**
+
+- Removed exactly the five Type 1 duplicates, which were 35 ms apart (four in
+  dev03, one in dev04). Nothing else was removed and nothing was added.
+- All genuine close attacks and all weak attacks confirmed by ear were kept.
+- Type 2 duplicates (8 in dev02, 35 to 93 ms apart) all remain.
+- Clicks are now 20 to 27 ms late instead of 4 to 11 ms, with the same spread.
+  On music, onsets moved 0 to 29 ms later (mean 12 ms).
+- Periodicity was identical. Density changed only where onsets were removed. The
+  timing shift alone changed IOI variation by at most 0.007. dev03's IOI
+  variation fell from 0.539 to 0.502 (-0.037): -0.030 from removing the
+  duplicates and -0.007 from the timing shift.
+- Some rankings of the 6 recording pairs changed, all involving near ties,
+  density variation, or dev03's corrected value.
+
+**Conclusion, and what it does not show.** The change corrects a mechanical
+artefact at a small, documented timing cost. It does not resolve Type 2
+duplicates. It is not shown to give more accurate onset times, and four
+recordings checked only in flagged regions cannot show overall accuracy.
+**Not yet the default:** awaiting the researcher's decision. Details are in
+[onset_detection.md](onset_detection.md).
+
+## 18 December 2026: forward-looking peak comparison adopted as default
+
+**Decision (researcher).** After reviewing the comparison and the downstream
+sensitivity check above, `post_max_s = 0.03` becomes the default. The 35 ms
+minimum gap stays, and `min_strength_db` stays unset. No other detector setting
+changes.
+
+- The earlier default is kept as `BASELINE` in `onset_configs.py`, and every
+  result made with it is kept and labelled as such.
+- The timing test now expects clicks 3 to 5 frames late (measured 20 to 27 ms).
+  The baseline's 0 to 2 frames is still checked, against `BASELINE`.
+- Type 2 duplicates remain unresolved and documented.
+- A correction to the entry above: dev03's IOI variation changed from 0.539 to
+  0.502 in all. An earlier draft gave 0.538 to 0.508, which was the
+  duplicates-only step computed from onset times rounded to 1 ms.
+
 ## Template
 
 **Question or hypothesis.** / **Set-up.** / **Observations.** /

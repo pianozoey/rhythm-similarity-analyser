@@ -60,7 +60,10 @@ class OnsetSettings:
     top_db: float = 80.0  # dB below the segment's loudest value that is kept
     amin: float = 1e-10  # smallest power converted to dB (-100 dB)
     pre_max_s: float = 0.03
-    post_max_s: float = 0.0
+    # Default since 18 December 2026 (Option 1): a peak must also be at least as
+    # high as the next 29 ms, so one slow rise gives one onset, at its top.
+    # The earlier default, 0.0, is kept as BASELINE in onset_configs.py.
+    post_max_s: float = 0.03
     pre_avg_s: float = 0.10
     post_avg_s: float = 0.10
     wait_s: float = 0.03

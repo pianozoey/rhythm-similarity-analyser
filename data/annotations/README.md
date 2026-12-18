@@ -3,7 +3,8 @@
 ## `detection_review.csv`
 
 The researcher's listening verdicts on onsets detected in the development
-recordings. Detections came from the default `OnsetSettings`; the regions were
+recordings. Detections came from `BASELINE` (`post_max_s = 0`), the default at
+the time; see `src/rhythm_similarity/onset_configs.py`. The regions were
 flagged by inspecting the plots in `outputs/development/`. Each region was then
 checked by ear in Sonic Visualiser.
 
