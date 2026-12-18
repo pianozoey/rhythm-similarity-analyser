@@ -241,6 +241,30 @@ data/audio/
 *.[aA][lL][aA][cC]
 *.[mM][pP]4
 *.[wW][eE][bB][mM]
+*.[mM]4[pP]
+*.[mM]4[bB]
+*.[aA][pP][eE]
+*.[wW][vV]
+*.[cC][aA][fF]
+*.[mM][kK][aA]
+*.[mM][kK][vV]
+*.[mM][oO][vV]
+
+# Archives: downloaded albums often arrive this way
+*.[zZ][iI][pP]
+*.[rR][aA][rR]
+*.7[zZ]
+*.[tT][aA][rR]
+*.[tT][gG][zZ]
+*.[gG][zZ]
+*.[bB][zZ]2
+*.[xX][zZ]
+
+# Saved arrays and objects can hold raw waveforms. Share features as CSV or JSON
+*.[nN][pP][yY]
+*.[nN][pP][zZ]
+*.[pP][kK][lL]
+*.[pP][iI][cC][kK][lL][eE]
 
 # Consent forms and anything identifying study participants
 data/private/

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Stop a commit that contains audio or other files this project keeps private.
+
+Three checks on the staged files:
+1. Anything .gitignore covers, which catches ``git add -f``.
+2. Files whose first bytes look like audio, which catches renamed recordings.
+3. Notebooks and web pages with playable audio embedded in them.
+
+Turn it on once per copy of the repository:
+    git config core.hooksPath .githooks
+"""
+
+import subprocess
+import sys
+
+# Byte patterns that start each format: (position, bytes).
+AUDIO_SIGNATURES = (
+    (8, b"WAVE"),
+    (8, b"AIFF"),
+    (8, b"AIFC"),
+    (4, b"ftyp"),  # M4A, M4P, MP4, MOV
+    (0, b"ID3"),  # MP3 with tags
+    (0, b"\xff\xfb"),  # MP3 without tags
+    (0, b"\xff\xfa"),
+    (0, b"\xff\xf3"),
+    (0, b"\xff\xf2"),
+    (0, b"\xff\xf1"),  # raw AAC
+    (0, b"\xff\xf9"),
+    (0, b"fLaC"),
+    (0, b"OggS"),
+    (0, b"MAC "),  # Monkey's Audio (.ape)
+    (0, b"wvpk"),  # WavPack
+    (0, b"caff"),  # Core Audio
+    (0, b"\x1a\x45\xdf\xa3"),  # MKA, MKV, WebM
+)
+EMBEDDED_AUDIO = b"data:audio/"
+
+
+def git(*args: str, stdin: bytes = b"") -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], input=stdin, stdout=subprocess.PIPE)
+
+
+def find_problems() -> list:
+    """Return (path, reason) for every staged file that should not be committed."""
+    diff = git("diff", "--cached", "--name-only", "--diff-filter=d", "-z")
+    diff.check_returncode()
+    result = git("check-ignore", "--no-index", "--stdin", "-z", stdin=diff.stdout)
+    if result.returncode not in (0, 1):  # 1 means "nothing is ignored"
+        result.check_returncode()
+    ignored = set(filter(None, result.stdout.split(b"\0")))
+
+    problems = []
+    for name in filter(None, diff.stdout.split(b"\0")):
+        path = name.decode("utf-8", "surrogateescape")
+        if name in ignored:
+            problems.append((path, "covered by .gitignore"))
+            continue
+        # Read the staged version, which may differ from the file on disk.
+        content = git("cat-file", "blob", ":" + path).stdout
+        if any(content[i : i + len(sig)] == sig for i, sig in AUDIO_SIGNATURES):
+            problems.append((path, "content looks like audio or video"))
+        elif path.lower().endswith((".ipynb", ".html")) and EMBEDDED_AUDIO in content:
+            problems.append((path, "contains embedded audio"))
+    return problems
+
+
+def main() -> int:
+    problems = find_problems()
+    if not problems:
+        return 0
+    print("Commit stopped. These staged files should stay local:", file=sys.stderr)
+    for path, reason in problems:
+        print(f"  {ascii(path)}: {reason}", file=sys.stderr)
+    print("Unstage each one with: git restore --staged <file>", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
