@@ -1,11 +1,16 @@
 # Research protocol
 
-**Version 1.2, for review (18 December 2026).** Version 1.0 was approved at the
-end of Day 1. Version 1.1 changed where recordings come from. Version 1.2 allows
-up to 4 development recordings instead of 3 (section 3). Neither changes the
-questions, hypotheses, listening-study design or analysis. No recordings have been chosen or
-analysed, and the analysis settings are not frozen yet. Once they are, any change
-goes in section 10. Items marked **[decide]** are open.
+**Version 1.3 (28 December 2026).** Version 1.0 was approved at the end of
+Day 1. Version 1.1 changed where recordings come from. Version 1.2 allows up to
+4 development recordings instead of 3 (section 3). Version 1.3 records how tempo
+feeds the features and simplifies the listener analysis to descriptive reporting
+(section 10). The questions and hypotheses are unchanged.
+
+**Status.** Four development recordings have been analysed. No evaluation song
+has been chosen or analysed. Onset detection and tempo estimation are frozen
+([tempo_freeze.md](tempo_freeze.md)). Feature and similarity settings are not
+frozen yet. Any change after freezing goes in section 10. Items marked
+**[decide]** are open.
 
 ## 1. Questions
 
@@ -200,7 +205,9 @@ two parallel sets:
 Example: 4 onsets/s at 120 BPM and 2.67 onsets/s at 80 BPM are both 2 onsets
 per beat.
 
-"Per beat" values depend on the tempo estimate. Every tempo is therefore checked
+"Per beat" values depend on the tempo estimate. Which tempo is used, and what
+happens when the estimate is ambiguous or missing, is fixed in section 10
+(28 December 2026). Every tempo is therefore checked
 by tapping, and the tempo-independent scores are recomputed at half and double
 tempo to see whether the conclusions hold.
 
@@ -278,6 +285,8 @@ recording was chosen. "How we test it" turns each into a rule fixed in advance.
 
 - *Main comparison, B against C.* If organisation matters more than speed, B
   should be rated higher than C. H1 fails if B is rated the same or lower.
+  *Since version 1.3, this comparison is reported descriptively, without a
+  significance test (section 10, 28 December 2026).*
 - *Cost of tempo, A against B.* If A is rated higher, tempo still matters even
   when structure is alike.
 - Close means a relative tempo difference of 8% or less, and far means 25% or
@@ -349,8 +358,55 @@ alternating 0.25 and 0.75 s gives 0.5.
 
 ## 10. Changes after freezing
 
-None yet. Record the date, the change, the reason, and whether any results had
-already been seen.
+Record the date, the change, the reason, and whether any results had already
+been seen.
+
+### 28 December 2026: tempo decisions and descriptive listener analysis
+
+Recorded at the onset and tempo freeze ([tempo_freeze.md](tempo_freeze.md)).
+**Results already seen:** tempo estimates for the four development recordings,
+and their comparison with the researcher's tapped tempos. No evaluation song had
+been chosen or analysed, and no similarity score had been computed for any
+recording.
+
+**Tempo**
+
+1. **Source.** Features use the frozen estimator's main tempo only: log2(BPM),
+   density per beat, periodicity in beats, IOIs in beats and the tempo-alone
+   baseline. Tapped tempos are never feature inputs. *Reason:* the
+   representations stay fully computational, so octave errors are part of what
+   is tested, and they are reported.
+2. **Ambiguous or missing estimates.** If the estimate is *ambiguous*, its main
+   tempo is used and the alternatives are recorded. If there is *no tempo*, that
+   song's tempo-dependent features are left blank. Its other features are
+   computed as normal, and it stays in the 66 pairs and the listening study. The
+   beats-against-seconds comparison uses only pairs where both values exist, and
+   reports how many pairs were left out. *Reason:* no song is excluded or chosen
+   because of how the method being evaluated behaves.
+3. **Tapped tempos are kept separate.** They are used only to classify pairs
+   (section 3), to form H1's groups, and in one table comparing them with the
+   estimates. The 20 listening pairs are still chosen by tapped tempo, so the
+   listener results describe those pairs, not all 66 or music in general.
+4. **Freeze.** Onset detection and tempo estimation are fixed as recorded in
+   [tempo_freeze.md](tempo_freeze.md) before any evaluation song is analysed.
+
+**Listener analysis** (replaces the decision rules in section 11; the study
+design is unchanged)
+
+5. **Main comparison.** Report the Spearman correlation of each periodicity
+   curve, in beats and in seconds, with the average ratings, and the difference
+   between them. Recompute the difference leaving out each song in turn, with
+   all its pairs. If its sign changes for any song, the result is "no clear
+   difference". This is a description, not a significance test.
+6. **H1, groups B and C.** Show all 12 pair averages, labelled with their songs,
+   and the average of each group. The comparison is described, without a
+   significance test.
+7. **Everything else** is labelled exploratory. No method is called "best", and
+   no correction for multiple comparisons is applied.
+
+*Reason for 5 to 7:* with 20 selected pairs that share songs, formal tests
+would assume more independence than the design provides. This is an exploratory
+study, so its results are reported descriptively.
 
 ## 11. Listening study
 
@@ -472,6 +528,9 @@ If listeners disagree with each other, no algorithm can match them well, so this
 is reported **before** any comparison.
 
 ### Comparing algorithms with listeners
+
+*Since version 1.3, the main comparison and H1 are reported descriptively, and
+all other comparisons are exploratory (section 10, 28 December 2026).*
 
 1. For each method, take its similarity scores **for the same 20 pairs** and rank
    them. Reverse the order for distances, where small means similar.

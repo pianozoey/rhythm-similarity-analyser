@@ -1,0 +1,449 @@
+{
+  "description": "Comparison of the frozen blind tempo estimates with the researcher's tapped tempos. The tapped tempos are a human reference, not ground truth.",
+  "version": "v1",
+  "made_utc": "2026-12-27T16:56:46.600314+00:00",
+  "estimates_file": "outputs/development/tempo/tempo_estimates_v1.json",
+  "estimates_sha256": "21433329e3a2a9d6f5da4bd98fb9e5e67435a126f31d363fe8c772755444e43f",
+  "tapped": {
+    "dev01": {
+      "label": "Drift Away",
+      "bpm": 88.0
+    },
+    "dev02": {
+      "label": "She Dreams in Blue",
+      "bpm": 90.0
+    },
+    "dev03": {
+      "label": "Catharsy - Drift",
+      "bpm": 110.0
+    },
+    "dev04": {
+      "label": "No means no",
+      "bpm": 78.0
+    }
+  },
+  "tapped_note": "One natural tempo per excerpt from one listener; no alternative or uncertainty was recorded.",
+  "tolerances": {
+    "match": 0.04,
+    "near_exact_ratio": 0.01
+  },
+  "comparisons": [
+    {
+      "recording_id": "dev01",
+      "title": "Pachyderm, Drift Away (instrumental)",
+      "tapped_bpm": 88.0,
+      "status": "ambiguous",
+      "main_bpm": 178.8962672734727,
+      "alternatives_bpm": [
+        86.86526670917792
+      ],
+      "reasons": [
+        "86.9 BPM scores 99% of the main estimate"
+      ],
+      "strongest_acf": 0.30120606740962025,
+      "no_tempo_threshold": 0.2,
+      "curve_peak_db": 21.205936334125,
+      "n_candidates": 7,
+      "main": {
+        "abs_error_bpm": 90.89626727347269,
+        "signed_error_bpm": 90.89626727347269,
+        "error_pct": 103.29121281076442,
+        "matches_tapped": false,
+        "relation": {
+          "ratio": 2.032912128107644,
+          "nearest_simple_ratio": "2",
+          "deviation_pct": 1.645606405382205,
+          "class": "approximate"
+        },
+        "beat_tracking": {
+          "tracked_bpm": 178.20581896551724,
+          "tracked_error_pct_vs_tapped": 102.50661246081505,
+          "tracker_agrees": true,
+          "beat_coverage": 0.5333333333333333,
+          "midpoint_ratio": 0.23976297170448052,
+          "relation": {
+            "ratio": 2.0250661246081503,
+            "nearest_simple_ratio": "2",
+            "deviation_pct": 1.2533062304075138,
+            "class": "approximate"
+          }
+        }
+      },
+      "tapped_offered": true,
+      "nearest_candidate_to_tapped": {
+        "bpm": 86.86526670917792,
+        "origin": "peak",
+        "relation_to_main": "1/2",
+        "error_pct_vs_tapped": -1.2894696486614585,
+        "acf": 0.30112845728456505,
+        "support": 0.16459584450655232,
+        "preference": 0.8970323714237197,
+        "score": 0.14764780072420244,
+        "score_share_of_leader": 0.9895638278821872,
+        "beat_tracking": {
+          "tracked_bpm": 88.34134615384616,
+          "tracked_error_pct_vs_tapped": 0.3878933566433641,
+          "tracker_agrees": true,
+          "beat_coverage": 0.7,
+          "midpoint_ratio": 0.20022307408144327
+        },
+        "error_pct_vs_target": -1.2894696486614585,
+        "within_match": true,
+        "offered": true
+      },
+      "nearest_candidate_to_double": {
+        "bpm": 178.8962672734727,
+        "origin": "peak",
+        "relation_to_main": "1",
+        "error_pct_vs_tapped": 103.29121281076442,
+        "acf": 0.18257800527643595,
+        "support": 0.17613661619466567,
+        "preference": 0.8470977373588034,
+        "score": 0.14920492904453728,
+        "score_share_of_leader": 1.0,
+        "beat_tracking": {
+          "tracked_bpm": 178.20581896551724,
+          "tracked_error_pct_vs_tapped": 102.50661246081505,
+          "tracker_agrees": true,
+          "beat_coverage": 0.5333333333333333,
+          "midpoint_ratio": 0.23976297170448052
+        },
+        "error_pct_vs_target": 1.645606405382209,
+        "within_match": true,
+        "offered": true
+      },
+      "nearest_candidate_to_half": {
+        "bpm": 43.06439558067008,
+        "origin": "peak",
+        "relation_to_main": null,
+        "error_pct_vs_tapped": -51.06318684014764,
+        "acf": 0.13689017271648118,
+        "support": 0.037661576198249204,
+        "preference": 0.33523207907730734,
+        "score": 0.012625368490267514,
+        "score_share_of_leader": 0.08461763677055786,
+        "beat_tracking": {
+          "tracked_bpm": 44.93885869565217,
+          "tracked_error_pct_vs_tapped": -48.93311511857708,
+          "tracker_agrees": false,
+          "beat_coverage": 0.8125,
+          "midpoint_ratio": 0.5223644375056136
+        },
+        "error_pct_vs_target": -2.126373680295272,
+        "within_match": true,
+        "offered": false
+      }
+    },
+    {
+      "recording_id": "dev02",
+      "title": "Josh Woodward, She Dreams in Blue",
+      "tapped_bpm": 90.0,
+      "status": "no_tempo",
+      "main_bpm": null,
+      "alternatives_bpm": [],
+      "reasons": [
+        "the strongest repetition is 0.16, below 0.2"
+      ],
+      "strongest_acf": 0.15662928691203895,
+      "no_tempo_threshold": 0.2,
+      "curve_peak_db": 10.214678271513549,
+      "n_candidates": 3,
+      "tapped_offered": false,
+      "nearest_candidate_to_tapped": {
+        "bpm": 90.55502926011133,
+        "origin": "peak",
+        "relation_to_main": null,
+        "error_pct_vs_tapped": 0.6166991779014729,
+        "acf": 0.1451506698518914,
+        "support": 0.08181183836172833,
+        "preference": 0.9208242247589044,
+        "score": 0.07533432263553928,
+        "score_share_of_leader": 1.0,
+        "beat_tracking": {
+          "tracked_bpm": 94.82511467889908,
+          "tracked_error_pct_vs_tapped": 5.361238532110093,
+          "tracker_agrees": false,
+          "beat_coverage": 0.96875,
+          "midpoint_ratio": 0.502392571749998
+        },
+        "error_pct_vs_target": 0.6166991779014729,
+        "within_match": true,
+        "offered": false
+      },
+      "nearest_candidate_to_double": {
+        "bpm": 179.1959335954811,
+        "origin": "peak",
+        "relation_to_main": null,
+        "error_pct_vs_tapped": 99.1065928838679,
+        "acf": 0.15619085063851948,
+        "support": 0.08792674376240855,
+        "preference": 0.8459177502439911,
+        "score": 0.07437879326977652,
+        "score_share_of_leader": 0.9873161484389322,
+        "beat_tracking": {
+          "tracked_bpm": 181.33223684210526,
+          "tracked_error_pct_vs_tapped": 101.48026315789474,
+          "tracker_agrees": true,
+          "beat_coverage": 0.9666666666666667,
+          "midpoint_ratio": 0.5116323614913991
+        },
+        "error_pct_vs_target": -0.44670355806605105,
+        "within_match": true,
+        "offered": false
+      },
+      "nearest_candidate_to_half": {
+        "bpm": 45.27751463005566,
+        "origin": "derived",
+        "relation_to_main": null,
+        "error_pct_vs_tapped": -49.69165041104926,
+        "acf": 0.036693365431404466,
+        "support": 0.04489913836789365,
+        "preference": 0.37207722721155295,
+        "score": 0.016705946908113722,
+        "score_share_of_leader": 0.2217574449953655,
+        "beat_tracking": {
+          "tracked_bpm": 48.63970588235294,
+          "tracked_error_pct_vs_tapped": -45.955882352941174,
+          "tracker_agrees": false,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.4383935462579528
+        },
+        "error_pct_vs_target": 0.6166991779014729,
+        "within_match": true,
+        "offered": false
+      }
+    },
+    {
+      "recording_id": "dev03",
+      "title": "Catharsy, Drift",
+      "tapped_bpm": 110.0,
+      "status": "clear",
+      "main_bpm": 110.13463652833526,
+      "alternatives_bpm": [],
+      "reasons": [],
+      "strongest_acf": 0.41953846341209294,
+      "no_tempo_threshold": 0.2,
+      "curve_peak_db": 5.409921192796901,
+      "n_candidates": 14,
+      "main": {
+        "abs_error_bpm": 0.13463652833526396,
+        "signed_error_bpm": 0.13463652833526396,
+        "error_pct": 0.12239684394114905,
+        "matches_tapped": true,
+        "relation": {
+          "ratio": 1.0012239684394115,
+          "nearest_simple_ratio": "1",
+          "deviation_pct": 0.12239684394115269,
+          "class": "near-exact"
+        },
+        "beat_tracking": {
+          "tracked_bpm": 109.95678191489361,
+          "tracked_error_pct_vs_tapped": -0.03928916827853548,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.5008145472039877,
+          "relation": {
+            "ratio": 0.9996071083172147,
+            "nearest_simple_ratio": "1",
+            "deviation_pct": -0.03928916827853346,
+            "class": "near-exact"
+          }
+        }
+      },
+      "tapped_offered": true,
+      "nearest_candidate_to_tapped": {
+        "bpm": 110.13463652833526,
+        "origin": "peak",
+        "relation_to_main": "1",
+        "error_pct_vs_tapped": 0.12239684394114905,
+        "acf": 0.4172461780808254,
+        "support": 0.4556949990526286,
+        "preference": 0.9923702258545558,
+        "score": 0.4522181491306487,
+        "score_share_of_leader": 1.0,
+        "beat_tracking": {
+          "tracked_bpm": 109.95678191489361,
+          "tracked_error_pct_vs_tapped": -0.03928916827853548,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.5008145472039877
+        },
+        "error_pct_vs_target": 0.12239684394114905,
+        "within_match": true,
+        "offered": true
+      },
+      "nearest_candidate_to_double": {
+        "bpm": 217.88277312764257,
+        "origin": "peak",
+        "relation_to_main": "2",
+        "error_pct_vs_tapped": 98.07524829785687,
+        "acf": 0.29997764752279477,
+        "support": 0.32044068929031055,
+        "preference": 0.6905648585914205,
+        "score": 0.2212850792867006,
+        "score_share_of_leader": 0.48933259249347366,
+        "beat_tracking": {
+          "tracked_bpm": 219.91356382978722,
+          "tracked_error_pct_vs_tapped": 99.92142166344293,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.6985414268924317
+        },
+        "error_pct_vs_target": -0.9623758510715613,
+        "within_match": true,
+        "offered": false
+      },
+      "nearest_candidate_to_half": {
+        "bpm": 55.00704728274774,
+        "origin": "peak",
+        "relation_to_main": "1/2",
+        "error_pct_vs_tapped": -49.99359337932023,
+        "acf": 0.40541010096765095,
+        "support": 0.5462501096522596,
+        "preference": 0.5308892477126977,
+        "score": 0.2899983097762668,
+        "score_share_of_leader": 0.6412796795833252,
+        "beat_tracking": {
+          "tracked_bpm": 54.978390957446805,
+          "tracked_error_pct_vs_tapped": -50.019644584139265,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.606062459837871
+        },
+        "error_pct_vs_target": 0.012813241359530346,
+        "within_match": true,
+        "offered": false
+      }
+    },
+    {
+      "recording_id": "dev04",
+      "title": "The Freak Fandango Orchestra, No means no",
+      "tapped_bpm": 78.0,
+      "status": "clear",
+      "main_bpm": 148.44046805709843,
+      "alternatives_bpm": [],
+      "reasons": [],
+      "strongest_acf": 0.359586356581681,
+      "no_tempo_threshold": 0.2,
+      "curve_peak_db": 22.97035553374735,
+      "n_candidates": 4,
+      "main": {
+        "abs_error_bpm": 70.44046805709843,
+        "signed_error_bpm": 70.44046805709843,
+        "error_pct": 90.30829238089541,
+        "matches_tapped": false,
+        "relation": {
+          "ratio": 1.9030829238089542,
+          "nearest_simple_ratio": "2",
+          "deviation_pct": -4.845853809552292,
+          "class": "none"
+        },
+        "beat_tracking": {
+          "tracked_bpm": 151.99908088235293,
+          "tracked_error_pct_vs_tapped": 94.87061651583709,
+          "tracker_agrees": true,
+          "beat_coverage": 0.9807692307692307,
+          "midpoint_ratio": 0.39298466652569086,
+          "relation": {
+            "ratio": 1.9487061651583708,
+            "nearest_simple_ratio": "2",
+            "deviation_pct": -2.5646917420814597,
+            "class": "approximate"
+          }
+        }
+      },
+      "tapped_offered": false,
+      "nearest_candidate_to_tapped": {
+        "bpm": 73.93004172730146,
+        "origin": "peak",
+        "relation_to_main": "1/2",
+        "error_pct_vs_tapped": -5.217895221408388,
+        "acf": 0.32923210349993576,
+        "support": 0.17894645419613794,
+        "preference": 0.7833607516281179,
+        "score": 0.1401796288602732,
+        "score_share_of_leader": 0.5887132073009657,
+        "beat_tracking": {
+          "tracked_bpm": 75.99954044117646,
+          "tracked_error_pct_vs_tapped": -2.5646917420814566,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.5576609174718342
+        },
+        "error_pct_vs_target": -5.217895221408388,
+        "within_match": false,
+        "offered": false
+      },
+      "nearest_candidate_to_double": {
+        "bpm": 148.44046805709843,
+        "origin": "peak",
+        "relation_to_main": "1",
+        "error_pct_vs_tapped": 90.30829238089541,
+        "acf": 0.35859169360728577,
+        "support": 0.2495899243234865,
+        "preference": 0.9540125271832204,
+        "score": 0.2381119144633181,
+        "score_share_of_leader": 1.0,
+        "beat_tracking": {
+          "tracked_bpm": 151.99908088235293,
+          "tracked_error_pct_vs_tapped": 94.87061651583709,
+          "tracker_agrees": true,
+          "beat_coverage": 0.9807692307692307,
+          "midpoint_ratio": 0.39298466652569086
+        },
+        "error_pct_vs_target": -4.845853809552289,
+        "within_match": false,
+        "offered": true
+      },
+      "nearest_candidate_to_half": {
+        "bpm": 49.261677740319946,
+        "origin": "peak",
+        "relation_to_main": "1/3",
+        "error_pct_vs_tapped": -36.84400289702571,
+        "acf": 0.1670898082309818,
+        "support": 0.08381374714455875,
+        "preference": 0.4382499216892104,
+        "score": 0.03673136812258215,
+        "score_share_of_leader": 0.15426094156342915,
+        "beat_tracking": {
+          "tracked_bpm": 50.666360294117645,
+          "tracked_error_pct_vs_tapped": -35.0431278280543,
+          "tracker_agrees": true,
+          "beat_coverage": 1.0,
+          "midpoint_ratio": 0.36743115932702713
+        },
+        "error_pct_vs_target": 26.311994205948583,
+        "within_match": false,
+        "offered": false
+      }
+    }
+  ],
+  "summary": {
+    "n": 4,
+    "main_matches": 1,
+    "main_match_ids": [
+      "dev03"
+    ],
+    "octave_ids": [
+      "dev01"
+    ],
+    "offered_ids": [
+      "dev01",
+      "dev03"
+    ],
+    "listed_ids": [
+      "dev01",
+      "dev02",
+      "dev03"
+    ],
+    "ambiguous_ids": [
+      "dev01"
+    ],
+    "clear_mismatch_ids": [
+      "dev04"
+    ],
+    "no_tempo_ids": [
+      "dev02"
+    ]
+  }
+}

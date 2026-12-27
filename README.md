@@ -16,16 +16,18 @@ small exploratory listening study is planned to compare them with people's ratin
 - Listening study: 12 people each rate 10 of 20 selected pairs, so each pair gets
   6 ratings. There are no practice trials
 
-**Status:** Day 2 is complete. Audio loading and onset detection are built and
-have been checked by ear on four development recordings. The 12 evaluation songs
-have not been chosen, no similarity has been calculated and no listeners have
-been tested, so there are no results yet.
+**Status:** Day 3 is complete. Audio loading, onset detection and tempo
+estimation are built and frozen ([freeze note](docs/tempo_freeze.md)). Tempo was
+estimated blind on the four development recordings and then compared with
+tapped tempos: one of four matched. The 12 evaluation songs have not been
+chosen, no similarity has been calculated and no listeners have been tested, so
+there are no evaluation results yet.
 
 | Pipeline step | State |
 |---|---|
 | Load and check audio | Built |
-| Onset strength and onset detection | Built; checked on development recordings |
-| Tempo estimation | Not started |
+| Onset strength and onset detection | Built; checked on development recordings; frozen |
+| Tempo estimation | Built; compared with tapped tempos on development recordings; frozen |
 | Density, IOI and periodicity features | Not started |
 | Similarity measures and listening study | Not started |
 
@@ -38,6 +40,8 @@ comparison, and its known limits are documented.
 - [Research log](docs/research_log.md)
 - [Loading and checking audio](docs/audio_loading.md)
 - [Onset strength and detection](docs/onset_detection.md)
+- [Tempo freeze note](docs/tempo_freeze.md)
+- [Tempo experiments (designed, not run)](docs/tempo_experiments.md)
 - [Listening review of detections](data/annotations/README.md)
 - [Data layout and copyright rules](data/README.md)
 
@@ -90,6 +94,8 @@ python scripts/inspect_development.py       # waveform and onset plots
 python scripts/compare_post_max.py          # earlier and current peak settings
 python scripts/sensitivity_post_max.py      # effect on rhythm features
 python scripts/synthetic_post_max.py        # timing on synthetic clicks
+python scripts/tempo_development.py         # tempo estimates (blind run)
+python scripts/compare_tempo_development.py # estimates against tapped tempos
 ```
 
 Results go to `outputs/development/`. The scripts never overwrite existing

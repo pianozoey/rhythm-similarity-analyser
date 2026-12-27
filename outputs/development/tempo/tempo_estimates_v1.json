@@ -1,0 +1,861 @@
+{
+  "description": "Blind run of the frozen tempo estimator on the four development recordings, made before the researcher's tapped tempos were revealed. Each recording was analysed once.",
+  "version": "v1",
+  "started_utc": "2026-12-27T16:35:00.461633+00:00",
+  "finished_utc": "2026-12-27T16:35:19.531722+00:00",
+  "run": {
+    "command": "python scripts/tempo_development.py",
+    "git_commit": "97e692b1d0d03c772a05bc8ccbc237aa88c84bdc",
+    "tracked_changes_since_commit": "",
+    "pre_flight_tests": {
+      "exit_code": 0,
+      "summary": "314 passed, 3 xfailed in 15.66s"
+    },
+    "fingerprints_before": {
+      "src/rhythm_similarity/tempo.py": "af92165aa474ef8cb8a39f6c0faed98e23fc8de5ae88b4b14c3416ac187e8790",
+      "src/rhythm_similarity/onsets.py": "d5fdeba4c1f2b84a53b07813e24c1ce983fd9d896c528cdb1f9ebcbb5108f445",
+      "src/rhythm_similarity/audio.py": "e87e27a6a58d5c3112a9f963bfbfa2251f4ca99ca7cfb584554d1a48f534b3f1",
+      "src/rhythm_similarity/onset_configs.py": "848aa6691d5da356f10bf5d84d63d8e13fa7a0482102afc245371c3f0e0a6bdd",
+      "tests/test_tempo.py": "c05bbf51dbe5a06e266f6b12cdac37ff6a232f41217a7a3a20d8d37a00d7df53",
+      "scripts/tempo_development.py": "7c939d0fa0434b48630568070be8b1cf484a055c9267d5cf76fc250c59320275",
+      "scripts/inspect_development.py": "148e09353235b0de898f54031ccc192cfd0134561918c7613719581919889fd9"
+    },
+    "fingerprints_after": {
+      "src/rhythm_similarity/tempo.py": "af92165aa474ef8cb8a39f6c0faed98e23fc8de5ae88b4b14c3416ac187e8790",
+      "src/rhythm_similarity/onsets.py": "d5fdeba4c1f2b84a53b07813e24c1ce983fd9d896c528cdb1f9ebcbb5108f445",
+      "src/rhythm_similarity/audio.py": "e87e27a6a58d5c3112a9f963bfbfa2251f4ca99ca7cfb584554d1a48f534b3f1",
+      "src/rhythm_similarity/onset_configs.py": "848aa6691d5da356f10bf5d84d63d8e13fa7a0482102afc245371c3f0e0a6bdd",
+      "tests/test_tempo.py": "c05bbf51dbe5a06e266f6b12cdac37ff6a232f41217a7a3a20d8d37a00d7df53",
+      "scripts/tempo_development.py": "7c939d0fa0434b48630568070be8b1cf484a055c9267d5cf76fc250c59320275",
+      "scripts/inspect_development.py": "148e09353235b0de898f54031ccc192cfd0134561918c7613719581919889fd9"
+    },
+    "fingerprints_unchanged": true,
+    "python": "3.13.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "libraries": {
+      "librosa": "1.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "soundfile": "0.14.0"
+    }
+  },
+  "configuration": {
+    "excerpt_duration_s": 20.0,
+    "load_clip": "defaults: 22,050 Hz mono, 0.5 s of context either side",
+    "onset_settings": {
+      "sample_rate": 22050,
+      "n_fft": 2048,
+      "hop_length": 128,
+      "n_mels": 128,
+      "lag": 4,
+      "top_db": 80.0,
+      "amin": 1e-10,
+      "pre_max_s": 0.03,
+      "post_max_s": 0.03,
+      "pre_avg_s": 0.1,
+      "post_avg_s": 0.1,
+      "wait_s": 0.03,
+      "delta": 0.07,
+      "min_strength_db": null,
+      "frame_spacing_ms": 5.804988662131519,
+      "window_ms": 92.87981859410431,
+      "lag_ms": 23.219954648526077,
+      "time_shift_frames": 12,
+      "peak_picking": {
+        "pre_max": {
+          "frames": 5,
+          "ms": 29.024943310657598
+        },
+        "post_max": {
+          "frames": 6,
+          "ms": 34.82993197278911
+        },
+        "pre_avg": {
+          "frames": 17,
+          "ms": 98.68480725623583
+        },
+        "post_avg": {
+          "frames": 18,
+          "ms": 104.48979591836735
+        },
+        "wait": {
+          "frames": 5,
+          "ms": 29.024943310657598
+        }
+      },
+      "min_separation": {
+        "frames": 6,
+        "ms": 34.82993197278911
+      },
+      "fixed": {
+        "window": "hann",
+        "center": true,
+        "pad_mode": "constant",
+        "spectrogram_power": 2.0,
+        "fmin_hz": 0.0,
+        "fmax": "sample_rate / 2",
+        "mel_scale": "slaney",
+        "mel_norm": "slaney",
+        "db_reference": 1.0,
+        "aggregate": "mean over mel bands",
+        "normalisation": "(x - min) / (max - min), min and max over the clip's frames",
+        "peak_method": "greedy, earliest first (librosa's rule, written out here)"
+      },
+      "librosa": "1.1.0"
+    },
+    "tempo_settings": {
+      "min_bpm": 40.0,
+      "max_bpm": 240.0,
+      "preference_bpm": 120.0,
+      "preference_octaves": 1.0,
+      "min_curve_peak_db": 0.1,
+      "n_multiples": 4,
+      "peak_floor": 0.1,
+      "peak_separation_s": 0.04,
+      "no_tempo_below": 0.2,
+      "ambiguous_ratio": 0.75,
+      "match_tolerance": 0.04,
+      "tracker_tightness": 100.0,
+      "beat_window_s": 0.035,
+      "beat_floor": 0.15
+    }
+  },
+  "recordings": [
+    {
+      "recording_id": "dev01",
+      "artist": "Pachyderm",
+      "title": "Drift Away (instrumental)",
+      "file_name": "Pachyderm_-_02_-_Drift_Away_instrumental.mp3",
+      "excerpt_start_s": 87.0,
+      "excerpt_end_s": 107.0,
+      "source_sha256": "f9df214688ec3186f60925135c214920d1c63941002d44c9696050c2e545d200",
+      "matches_day2": {
+        "sha256": true,
+        "excerpt_start_s": true,
+        "excerpt_end_s": true
+      },
+      "clip": {
+        "source": {
+          "file_name": "Pachyderm_-_02_-_Drift_Away_instrumental.mp3",
+          "sha256": "f9df214688ec3186f60925135c214920d1c63941002d44c9696050c2e545d200",
+          "format": "MP3",
+          "subtype": "MPEG_LAYER_III",
+          "sample_rate": 44100,
+          "channels": 2,
+          "n_frames": 12171600,
+          "duration_s": 276.0,
+          "mp3_encoder_delay": 576
+        },
+        "clip": {
+          "start_frame": 3836700,
+          "n_source_frames": 882000,
+          "start_s": 87.0,
+          "duration_s": 20.0
+        },
+        "output": {
+          "sample_rate": 22050,
+          "n_samples": 441000,
+          "channels": 1,
+          "downmix": "mean of channels",
+          "resampler": "soxr_hq"
+        },
+        "decoder": {
+          "soundfile": "0.14.0",
+          "libsndfile": "1.2.2"
+        },
+        "analysis_segment": {
+          "start_s": 86.5,
+          "n_samples": 463050,
+          "context_requested_s": 0.5,
+          "context_before_s": 0.5,
+          "context_after_s": 0.5,
+          "boundary_warnings": []
+        },
+        "diagnostics": {
+          "peak": 0.576885998249054,
+          "full_scale_fraction": 0.0,
+          "cancellation_ratio": 0.9520191367044138,
+          "longest_quiet_s": 0.0
+        },
+        "warnings": []
+      },
+      "curve_warnings": [],
+      "curve_volume_dependent": false,
+      "result": {
+        "status": "ambiguous",
+        "tempo_bpm": 178.8962672734727,
+        "log2_bpm": 7.482979475195673,
+        "alternatives_bpm": [
+          86.86526670917792
+        ],
+        "curve_peak_db": 21.205936334125,
+        "strongest_acf": 0.30120606740962025,
+        "candidates": [
+          {
+            "bpm": 178.8962672734727,
+            "origin": "peak",
+            "acf": 0.18257800527643595,
+            "support": 0.17613661619466567,
+            "preference": 0.8470977373588034,
+            "score": 0.14920492904453728,
+            "tracked_bpm": 178.20581896551724,
+            "tracker_agrees": true,
+            "beat_coverage": 0.5333333333333333,
+            "midpoint_ratio": 0.23976297170448052,
+            "relation": "1"
+          },
+          {
+            "bpm": 86.86526670917792,
+            "origin": "peak",
+            "acf": 0.30112845728456505,
+            "support": 0.16459584450655232,
+            "preference": 0.8970323714237197,
+            "score": 0.14764780072420244,
+            "tracked_bpm": 88.34134615384616,
+            "tracker_agrees": true,
+            "beat_coverage": 0.7,
+            "midpoint_ratio": 0.20022307408144327,
+            "relation": "1/2"
+          },
+          {
+            "bpm": 118.20722992929242,
+            "origin": "derived",
+            "acf": 0.03608719803555135,
+            "support": 0.1057043611969378,
+            "preference": 0.9997642326938878,
+            "score": 0.10567943956445408,
+            "tracked_bpm": 114.84375,
+            "tracker_agrees": true,
+            "beat_coverage": 0.6578947368421053,
+            "midpoint_ratio": 0.1748478568086295,
+            "relation": "2/3"
+          },
+          {
+            "bpm": 90.72338780787803,
+            "origin": "derived",
+            "acf": 0.1509316714085153,
+            "support": 0.11249899142178654,
+            "preference": 0.9218237101455973,
+            "score": 0.10370423766006899,
+            "tracked_bpm": 88.34134615384616,
+            "tracker_agrees": true,
+            "beat_coverage": 0.7,
+            "midpoint_ratio": 0.20022307408144327,
+            "relation": "1/2"
+          },
+          {
+            "bpm": 59.10361496464621,
+            "origin": "peak",
+            "acf": 0.1455429096044546,
+            "support": 0.1725944744934453,
+            "preference": 0.5933612215143198,
+            "score": 0.10241086821205282,
+            "tracked_bpm": 60.09265988372093,
+            "tracker_agrees": true,
+            "beat_coverage": 0.7727272727272727,
+            "midpoint_ratio": 0.14296059731779906,
+            "relation": "1/3"
+          },
+          {
+            "bpm": 45.36169390393901,
+            "origin": "peak",
+            "acf": 0.1803212549559141,
+            "support": 0.059758345797664814,
+            "preference": 0.37348058256806715,
+            "score": 0.02231858180181586,
+            "tracked_bpm": 44.93885869565217,
+            "tracker_agrees": true,
+            "beat_coverage": 0.8125,
+            "midpoint_ratio": 0.5223644375056136,
+            "relation": null
+          },
+          {
+            "bpm": 43.06439558067008,
+            "origin": "peak",
+            "acf": 0.13689017271648118,
+            "support": 0.037661576198249204,
+            "preference": 0.33523207907730734,
+            "score": 0.012625368490267514,
+            "tracked_bpm": 44.93885869565217,
+            "tracker_agrees": false,
+            "beat_coverage": 0.8125,
+            "midpoint_ratio": 0.5223644375056136,
+            "relation": null
+          }
+        ],
+        "reasons": [
+          "86.9 BPM scores 99% of the main estimate"
+        ],
+        "settings": {
+          "min_bpm": 40.0,
+          "max_bpm": 240.0,
+          "preference_bpm": 120.0,
+          "preference_octaves": 1.0,
+          "min_curve_peak_db": 0.1,
+          "n_multiples": 4,
+          "peak_floor": 0.1,
+          "peak_separation_s": 0.04,
+          "no_tempo_below": 0.2,
+          "ambiguous_ratio": 0.75,
+          "match_tolerance": 0.04,
+          "tracker_tightness": 100.0,
+          "beat_window_s": 0.035,
+          "beat_floor": 0.15,
+          "librosa": "1.1.0"
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "recording_id": "dev02",
+      "artist": "Josh Woodward",
+      "title": "She Dreams in Blue",
+      "file_name": "JoshWoodward-NQC-03-SheDreamsInBlue.mp3",
+      "excerpt_start_s": 214.0,
+      "excerpt_end_s": 234.0,
+      "source_sha256": "3ebf0cd7a1b51bc6d3a766621d0c14fcca288e312914dfd84e9f6f40c7f9bad9",
+      "matches_day2": {
+        "sha256": true,
+        "excerpt_start_s": true,
+        "excerpt_end_s": true
+      },
+      "clip": {
+        "source": {
+          "file_name": "JoshWoodward-NQC-03-SheDreamsInBlue.mp3",
+          "sha256": "3ebf0cd7a1b51bc6d3a766621d0c14fcca288e312914dfd84e9f6f40c7f9bad9",
+          "format": "MP3",
+          "subtype": "MPEG_LAYER_III",
+          "sample_rate": 44100,
+          "channels": 2,
+          "n_frames": 13992383,
+          "duration_s": 317.2875963718821,
+          "mp3_encoder_delay": 576
+        },
+        "clip": {
+          "start_frame": 9437400,
+          "n_source_frames": 882000,
+          "start_s": 214.0,
+          "duration_s": 20.0
+        },
+        "output": {
+          "sample_rate": 22050,
+          "n_samples": 441000,
+          "channels": 1,
+          "downmix": "mean of channels",
+          "resampler": "soxr_hq"
+        },
+        "decoder": {
+          "soundfile": "0.14.0",
+          "libsndfile": "1.2.2"
+        },
+        "analysis_segment": {
+          "start_s": 213.5,
+          "n_samples": 463050,
+          "context_requested_s": 0.5,
+          "context_before_s": 0.5,
+          "context_after_s": 0.5,
+          "boundary_warnings": []
+        },
+        "diagnostics": {
+          "peak": 0.8512552976608276,
+          "full_scale_fraction": 0.0,
+          "cancellation_ratio": 0.9793676678459361,
+          "longest_quiet_s": 0.0
+        },
+        "warnings": []
+      },
+      "curve_warnings": [],
+      "curve_volume_dependent": false,
+      "result": {
+        "status": "no_tempo",
+        "tempo_bpm": null,
+        "log2_bpm": null,
+        "alternatives_bpm": [],
+        "curve_peak_db": 10.214678271513549,
+        "strongest_acf": 0.15662928691203895,
+        "candidates": [
+          {
+            "bpm": 90.55502926011133,
+            "origin": "peak",
+            "acf": 0.1451506698518914,
+            "support": 0.08181183836172833,
+            "preference": 0.9208242247589044,
+            "score": 0.07533432263553928,
+            "tracked_bpm": 94.82511467889908,
+            "tracker_agrees": false,
+            "beat_coverage": 0.96875,
+            "midpoint_ratio": 0.502392571749998,
+            "relation": null
+          },
+          {
+            "bpm": 179.1959335954811,
+            "origin": "peak",
+            "acf": 0.15619085063851948,
+            "support": 0.08792674376240855,
+            "preference": 0.8459177502439911,
+            "score": 0.07437879326977652,
+            "tracked_bpm": 181.33223684210526,
+            "tracker_agrees": true,
+            "beat_coverage": 0.9666666666666667,
+            "midpoint_ratio": 0.5116323614913991,
+            "relation": null
+          },
+          {
+            "bpm": 45.27751463005566,
+            "origin": "derived",
+            "acf": 0.036693365431404466,
+            "support": 0.04489913836789365,
+            "preference": 0.37207722721155295,
+            "score": 0.016705946908113722,
+            "tracked_bpm": 48.63970588235294,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.4383935462579528,
+            "relation": null
+          }
+        ],
+        "reasons": [
+          "the strongest repetition is 0.16, below 0.2"
+        ],
+        "settings": {
+          "min_bpm": 40.0,
+          "max_bpm": 240.0,
+          "preference_bpm": 120.0,
+          "preference_octaves": 1.0,
+          "min_curve_peak_db": 0.1,
+          "n_multiples": 4,
+          "peak_floor": 0.1,
+          "peak_separation_s": 0.04,
+          "no_tempo_below": 0.2,
+          "ambiguous_ratio": 0.75,
+          "match_tolerance": 0.04,
+          "tracker_tightness": 100.0,
+          "beat_window_s": 0.035,
+          "beat_floor": 0.15,
+          "librosa": "1.1.0"
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "recording_id": "dev03",
+      "artist": "Catharsy",
+      "title": "Drift",
+      "file_name": "Catharsy_-_04_-_Drift.mp3",
+      "excerpt_start_s": 98.0,
+      "excerpt_end_s": 118.0,
+      "source_sha256": "e20dc1a610fbbf4df282d4cfbbe2d06036ad005a5b366222bca6af0fc31903ff",
+      "matches_day2": {
+        "sha256": true,
+        "excerpt_start_s": true,
+        "excerpt_end_s": true
+      },
+      "clip": {
+        "source": {
+          "file_name": "Catharsy_-_04_-_Drift.mp3",
+          "sha256": "e20dc1a610fbbf4df282d4cfbbe2d06036ad005a5b366222bca6af0fc31903ff",
+          "format": "MP3",
+          "subtype": "MPEG_LAYER_III",
+          "sample_rate": 44100,
+          "channels": 2,
+          "n_frames": 11567104,
+          "duration_s": 262.29260770975054,
+          "mp3_encoder_delay": 576
+        },
+        "clip": {
+          "start_frame": 4321800,
+          "n_source_frames": 882000,
+          "start_s": 98.0,
+          "duration_s": 20.0
+        },
+        "output": {
+          "sample_rate": 22050,
+          "n_samples": 441000,
+          "channels": 1,
+          "downmix": "mean of channels",
+          "resampler": "soxr_hq"
+        },
+        "decoder": {
+          "soundfile": "0.14.0",
+          "libsndfile": "1.2.2"
+        },
+        "analysis_segment": {
+          "start_s": 97.5,
+          "n_samples": 463050,
+          "context_requested_s": 0.5,
+          "context_before_s": 0.5,
+          "context_after_s": 0.5,
+          "boundary_warnings": []
+        },
+        "diagnostics": {
+          "peak": 1.319377064704895,
+          "full_scale_fraction": 0.0018191609977324262,
+          "cancellation_ratio": 0.8028770525916611,
+          "longest_quiet_s": 0.0
+        },
+        "warnings": [
+          "0.18% of samples are at full scale; listen for clipping"
+        ]
+      },
+      "curve_warnings": [],
+      "curve_volume_dependent": false,
+      "result": {
+        "status": "clear",
+        "tempo_bpm": 110.13463652833526,
+        "log2_bpm": 6.78312444695357,
+        "alternatives_bpm": [],
+        "curve_peak_db": 5.409921192796901,
+        "strongest_acf": 0.41953846341209294,
+        "candidates": [
+          {
+            "bpm": 110.13463652833526,
+            "origin": "peak",
+            "acf": 0.4172461780808254,
+            "support": 0.4556949990526286,
+            "preference": 0.9923702258545558,
+            "score": 0.4522181491306487,
+            "tracked_bpm": 109.95678191489361,
+            "tracker_agrees": true,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5008145472039877,
+            "relation": "1"
+          },
+          {
+            "bpm": 55.00704728274774,
+            "origin": "peak",
+            "acf": 0.40541010096765095,
+            "support": 0.5462501096522596,
+            "preference": 0.5308892477126977,
+            "score": 0.2899983097762668,
+            "tracked_bpm": 54.978390957446805,
+            "tracker_agrees": true,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.606062459837871,
+            "relation": "1/2"
+          },
+          {
+            "bpm": 147.32603223570825,
+            "origin": "peak",
+            "acf": 0.32963726724586884,
+            "support": 0.2746759165291442,
+            "preference": 0.9571439518392978,
+            "score": 0.2629043922217862,
+            "tracked_bpm": 156.60511363636363,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.540566940024252,
+            "relation": "4/3"
+          },
+          {
+            "bpm": 73.29127746857786,
+            "origin": "peak",
+            "acf": 0.25452941990897504,
+            "support": 0.29588584760427555,
+            "preference": 0.776476597425283,
+            "score": 0.2297484361740637,
+            "tracked_bpm": 86.85661764705883,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5077117742077936,
+            "relation": "2/3"
+          },
+          {
+            "bpm": 87.90051804498476,
+            "origin": "peak",
+            "acf": 0.31069064601564245,
+            "support": 0.24801671939555464,
+            "preference": 0.9040765092634929,
+            "score": 0.22422608991011628,
+            "tracked_bpm": 109.95678191489361,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5234578716684815,
+            "relation": null
+          },
+          {
+            "bpm": 217.88277312764257,
+            "origin": "peak",
+            "acf": 0.29997764752279477,
+            "support": 0.32044068929031055,
+            "preference": 0.6905648585914205,
+            "score": 0.2212850792867006,
+            "tracked_bpm": 219.91356382978722,
+            "tracker_agrees": true,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.6985414268924317,
+            "relation": "2"
+          },
+          {
+            "bpm": 62.99395245365131,
+            "origin": "peak",
+            "acf": 0.23822534051485597,
+            "support": 0.26755858537489235,
+            "preference": 0.6490686713533698,
+            "score": 0.17366389551846853,
+            "tracked_bpm": 74.35926258992805,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.49880012075262725,
+            "relation": null
+          },
+          {
+            "bpm": 48.816319901305825,
+            "origin": "peak",
+            "acf": 0.23728797752092357,
+            "support": 0.2869402085620844,
+            "preference": 0.43089900978805673,
+            "score": 0.12364225173778065,
+            "tracked_bpm": 55.125,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.606062459837871,
+            "relation": null
+          },
+          {
+            "bpm": 125.98790490730262,
+            "origin": "derived",
+            "acf": -0.2577797431957404,
+            "support": 0.1202931728080685,
+            "preference": 0.9975354522347872,
+            "score": 0.11999670453785402,
+            "tracked_bpm": 135.99917763157896,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.46162345281567385,
+            "relation": null
+          },
+          {
+            "bpm": 80.11716716542459,
+            "origin": "derived",
+            "acf": -0.2554170367977083,
+            "support": 0.13295100915111524,
+            "preference": 0.8437848813442721,
+            "score": 0.11218205148117501,
+            "tracked_bpm": 87.96542553191489,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5184106087291415,
+            "relation": "3/4"
+          },
+          {
+            "bpm": 175.80103608996953,
+            "origin": "derived",
+            "acf": -0.2560579160783557,
+            "support": 0.1282878619612355,
+            "preference": 0.8592026634791733,
+            "score": 0.11022527268914208,
+            "tracked_bpm": 196.875,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5777050374858198,
+            "relation": null
+          },
+          {
+            "bpm": 97.63263980261165,
+            "origin": "derived",
+            "acf": -0.24824476305774998,
+            "support": 0.11366966486353298,
+            "preference": 0.956683588307607,
+            "score": 0.10874590286336785,
+            "tracked_bpm": 109.95678191489361,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.49849758289700236,
+            "relation": null
+          },
+          {
+            "bpm": 44.03268806761683,
+            "origin": "peak",
+            "acf": 0.20376804606700752,
+            "support": 0.308537160243094,
+            "preference": 0.35133379734207076,
+            "score": 0.10839953212934521,
+            "tracked_bpm": 54.6875,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5714969523262416,
+            "relation": null
+          },
+          {
+            "bpm": 40.058583582712295,
+            "origin": "peak",
+            "acf": 0.29747661156226285,
+            "support": 0.24875146714461752,
+            "preference": 0.28572976650097365,
+            "score": 0.07107569862400619,
+            "tracked_bpm": 54.6875,
+            "tracker_agrees": false,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5714969523262416,
+            "relation": null
+          }
+        ],
+        "reasons": [],
+        "settings": {
+          "min_bpm": 40.0,
+          "max_bpm": 240.0,
+          "preference_bpm": 120.0,
+          "preference_octaves": 1.0,
+          "min_curve_peak_db": 0.1,
+          "n_multiples": 4,
+          "peak_floor": 0.1,
+          "peak_separation_s": 0.04,
+          "no_tempo_below": 0.2,
+          "ambiguous_ratio": 0.75,
+          "match_tolerance": 0.04,
+          "tracker_tightness": 100.0,
+          "beat_window_s": 0.035,
+          "beat_floor": 0.15,
+          "librosa": "1.1.0"
+        },
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "recording_id": "dev04",
+      "artist": "The Freak Fandango Orchestra",
+      "title": "No means no",
+      "file_name": "The_Freak_Fandango_Orchestra_-_04_-_No_means_no.mp3",
+      "excerpt_start_s": 30.0,
+      "excerpt_end_s": 50.0,
+      "source_sha256": "69187b3d11b2fbe465ccaf79e1d1611da0bd56a771ae687f1efa90badff9f934",
+      "matches_day2": {
+        "sha256": true,
+        "excerpt_start_s": true,
+        "excerpt_end_s": true
+      },
+      "clip": {
+        "source": {
+          "file_name": "The_Freak_Fandango_Orchestra_-_04_-_No_means_no.mp3",
+          "sha256": "69187b3d11b2fbe465ccaf79e1d1611da0bd56a771ae687f1efa90badff9f934",
+          "format": "MP3",
+          "subtype": "MPEG_LAYER_III",
+          "sample_rate": 44100,
+          "channels": 2,
+          "n_frames": 11354048,
+          "duration_s": 257.4614058956916,
+          "mp3_encoder_delay": 576
+        },
+        "clip": {
+          "start_frame": 1323000,
+          "n_source_frames": 882000,
+          "start_s": 30.0,
+          "duration_s": 20.0
+        },
+        "output": {
+          "sample_rate": 22050,
+          "n_samples": 441000,
+          "channels": 1,
+          "downmix": "mean of channels",
+          "resampler": "soxr_hq"
+        },
+        "decoder": {
+          "soundfile": "0.14.0",
+          "libsndfile": "1.2.2"
+        },
+        "analysis_segment": {
+          "start_s": 29.5,
+          "n_samples": 463050,
+          "context_requested_s": 0.5,
+          "context_before_s": 0.5,
+          "context_after_s": 0.5,
+          "boundary_warnings": []
+        },
+        "diagnostics": {
+          "peak": 1.06621253490448,
+          "full_scale_fraction": 0.0002596371882086168,
+          "cancellation_ratio": 0.8479186488536763,
+          "longest_quiet_s": 0.0
+        },
+        "warnings": []
+      },
+      "curve_warnings": [],
+      "curve_volume_dependent": false,
+      "result": {
+        "status": "clear",
+        "tempo_bpm": 148.44046805709843,
+        "log2_bpm": 7.213740644983635,
+        "alternatives_bpm": [],
+        "curve_peak_db": 22.97035553374735,
+        "strongest_acf": 0.359586356581681,
+        "candidates": [
+          {
+            "bpm": 148.44046805709843,
+            "origin": "peak",
+            "acf": 0.35859169360728577,
+            "support": 0.2495899243234865,
+            "preference": 0.9540125271832204,
+            "score": 0.2381119144633181,
+            "tracked_bpm": 151.99908088235293,
+            "tracker_agrees": true,
+            "beat_coverage": 0.9807692307692307,
+            "midpoint_ratio": 0.39298466652569086,
+            "relation": "1"
+          },
+          {
+            "bpm": 73.93004172730146,
+            "origin": "peak",
+            "acf": 0.32923210349993576,
+            "support": 0.17894645419613794,
+            "preference": 0.7833607516281179,
+            "score": 0.1401796288602732,
+            "tracked_bpm": 75.99954044117646,
+            "tracker_agrees": true,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.5576609174718342,
+            "relation": "1/2"
+          },
+          {
+            "bpm": 98.52335548063989,
+            "origin": "derived",
+            "acf": 0.05621351083154945,
+            "support": 0.09436989729034367,
+            "preference": 0.9603387456356045,
+            "score": 0.09062706878956947,
+            "tracked_bpm": 97.97097156398104,
+            "tracker_agrees": true,
+            "beat_coverage": 0.9696969696969697,
+            "midpoint_ratio": 0.30678633410754247,
+            "relation": "2/3"
+          },
+          {
+            "bpm": 49.261677740319946,
+            "origin": "peak",
+            "acf": 0.1670898082309818,
+            "support": 0.08381374714455875,
+            "preference": 0.4382499216892104,
+            "score": 0.03673136812258215,
+            "tracked_bpm": 50.666360294117645,
+            "tracker_agrees": true,
+            "beat_coverage": 1.0,
+            "midpoint_ratio": 0.36743115932702713,
+            "relation": "1/3"
+          }
+        ],
+        "reasons": [],
+        "settings": {
+          "min_bpm": 40.0,
+          "max_bpm": 240.0,
+          "preference_bpm": 120.0,
+          "preference_octaves": 1.0,
+          "min_curve_peak_db": 0.1,
+          "n_multiples": 4,
+          "peak_floor": 0.1,
+          "peak_separation_s": 0.04,
+          "no_tempo_below": 0.2,
+          "ambiguous_ratio": 0.75,
+          "match_tolerance": 0.04,
+          "tracker_tightness": 100.0,
+          "beat_window_s": 0.035,
+          "beat_floor": 0.15,
+          "librosa": "1.1.0"
+        },
+        "warnings": []
+      },
+      "error": null
+    }
+  ]
+}

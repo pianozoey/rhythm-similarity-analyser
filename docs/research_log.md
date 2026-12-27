@@ -231,6 +231,66 @@ changes.
   0.502 in all. An earlier draft gave 0.538 to 0.508, which was the
   duplicates-only step computed from onset times rounded to 1 ms.
 
+## 27 December 2026: tempo estimation (Day 3)
+
+**Decisions (researcher).**
+
+- **Method.** Autocorrelation of the onset-strength curve. Each candidate is
+  scored by its support (repetition at 1 to 4 beat periods) times a preference
+  centred on 120 BPM with a spread of one octave.
+- **No automatic choice.** The strongest peak is never chosen automatically.
+  Close alternatives are kept, and the result is flagged as ambiguous.
+- **Beat tracking is report-only.** It never removes or reorders candidates.
+- **Provisional thresholds.** The 75% ambiguity threshold, the 0.2 no-tempo
+  threshold and a 0.1 dB floor on the curve's peak are provisional. They were
+  set on synthetic audio.
+
+**Observations (synthetic audio).** The tests pass apart from three documented
+failures. The correct 126 BPM is missed for a clave rhythm, and steady chords
+are given a tempo.
+
+**Observations (development recordings).** The estimates were made blind,
+before the tapped tempos were revealed, and saved in
+`outputs/development/tempo/`. Compared with one listener's taps:
+
+- dev03 matched.
+- dev01 was at double the tapped tempo, and flagged ambiguous with the tapped
+  tempo offered.
+- dev02 got no tempo.
+- dev04 was clear, but about 2x the tapped tempo and just outside 4%.
+
+The diagnostics (`tempo_diagnostics_v1.md`) suggest three causes, all
+unconfirmed on music:
+
+- the support measure favours the faster level when repetition fades;
+- dense extra onsets lower the repetition value;
+- dev04's tempo slows during the excerpt.
+
+**Conclusion, and what it does not show.** The estimator works on controlled
+audio and makes octave-level choices on real music that a listener may not
+share. Four recordings and one tapper cannot give an error rate. Follow-up
+experiments were designed (`docs/tempo_experiments.md`) but not run. The tapped
+tempos are now known, so the development recordings can no longer judge a
+change to the estimator.
+
+## 28 December 2026: freeze and scope
+
+**Decisions (researcher).** The project's remaining scope is kept proportionate,
+and similarity modelling comes next. The decisions below are recorded in
+section 10 of the protocol (version 1.3):
+
+- Features use the estimator's main tempo only. Tapped tempos never feed
+  features.
+- If the estimate is ambiguous, its main tempo is used. If there is no tempo,
+  only tempo-dependent features are left blank, and the song stays in.
+- Tapped tempos are used only to classify pairs, form H1's groups and compare
+  with the estimates.
+- The listener comparison and H1 are reported descriptively. Everything else
+  is exploratory.
+
+Onset detection and tempo estimation are frozen as recorded in
+[tempo_freeze.md](tempo_freeze.md). The tempo experiments are not run.
+
 ## Template
 
 **Question or hypothesis.** / **Set-up.** / **Observations.** /

@@ -1,0 +1,5 @@
+recording_id,status,tempo_bpm,alternatives_bpm,curve_peak_db,strongest_acf,n_candidates,reasons,warnings,error
+dev01,ambiguous,178.90,86.87,21.206,0.301,7,86.9 BPM scores 99% of the main estimate,,
+dev02,no_tempo,,,10.215,0.157,3,"the strongest repetition is 0.16, below 0.2",,
+dev03,clear,110.13,,5.410,0.420,14,,,
+dev04,clear,148.44,,22.970,0.360,4,,,

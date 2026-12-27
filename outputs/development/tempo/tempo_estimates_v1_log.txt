@@ -1,0 +1,16 @@
+Tempo estimation, development recordings, v1, started 2026-12-27T16:35:00.461633+00:00
+Pre-flight test suite: 314 passed, 3 xfailed in 15.66s (exit code 0)
+Commit 97e692b1d0d03c772a05bc8ccbc237aa88c84bdc; tracked files changed since it: none
+  af92165aa474ef8cb8a39f6c0faed98e23fc8de5ae88b4b14c3416ac187e8790  src/rhythm_similarity/tempo.py
+  d5fdeba4c1f2b84a53b07813e24c1ce983fd9d896c528cdb1f9ebcbb5108f445  src/rhythm_similarity/onsets.py
+  e87e27a6a58d5c3112a9f963bfbfa2251f4ca99ca7cfb584554d1a48f534b3f1  src/rhythm_similarity/audio.py
+  848aa6691d5da356f10bf5d84d63d8e13fa7a0482102afc245371c3f0e0a6bdd  src/rhythm_similarity/onset_configs.py
+  c05bbf51dbe5a06e266f6b12cdac37ff6a232f41217a7a3a20d8d37a00d7df53  tests/test_tempo.py
+  7c939d0fa0434b48630568070be8b1cf484a055c9267d5cf76fc250c59320275  scripts/tempo_development.py
+  148e09353235b0de898f54031ccc192cfd0134561918c7613719581919889fd9  scripts/inspect_development.py
+dev01: status ambiguous, tempo 178.90, alternatives [86.87], curve peak 21.206, strongest repetition 0.301, 7 candidates; matches Day 2: {'sha256': True, 'excerpt_start_s': True, 'excerpt_end_s': True}; warnings: none; error: none
+dev02: status no_tempo, tempo , alternatives [], curve peak 10.215, strongest repetition 0.157, 3 candidates; matches Day 2: {'sha256': True, 'excerpt_start_s': True, 'excerpt_end_s': True}; warnings: none; error: none
+dev03: status clear, tempo 110.13, alternatives [], curve peak 5.410, strongest repetition 0.420, 14 candidates; matches Day 2: {'sha256': True, 'excerpt_start_s': True, 'excerpt_end_s': True}; warnings: none; error: none
+dev04: status clear, tempo 148.44, alternatives [], curve peak 22.970, strongest repetition 0.360, 4 candidates; matches Day 2: {'sha256': True, 'excerpt_start_s': True, 'excerpt_end_s': True}; warnings: none; error: none
+Post-run fingerprints unchanged: True
+Saved outputs/development/tempo/tempo_estimates_v1.json and outputs/development/tempo/tempo_estimates_v1_summary.csv
