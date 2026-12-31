@@ -16,20 +16,21 @@ small exploratory listening study is planned to compare them with people's ratin
 - Listening study: 12 people each rate 10 of 20 selected pairs, so each pair gets
   6 ratings. There are no practice trials
 
-**Status:** Day 3 is complete. Audio loading, onset detection and tempo
+**Status:** Day 4 is complete. Audio loading, onset detection and tempo
 estimation are built and frozen ([freeze note](docs/tempo_freeze.md)). Tempo was
 estimated blind on the four development recordings and then compared with
 tapped tempos: one of four matched. The 12 evaluation songs have not been
-chosen, no similarity has been calculated and no listeners have been tested, so
-there are no evaluation results yet.
+chosen, similarity has been calculated only for the development recordings, and
+no listeners have been tested, so there are no evaluation results yet.
 
 | Pipeline step | State |
 |---|---|
 | Load and check audio | Built |
 | Onset strength and onset detection | Built; checked on development recordings; frozen |
 | Tempo estimation | Built; compared with tapped tempos on development recordings; frozen |
-| Density, IOI and periodicity features | Not started |
-| Similarity measures and listening study | Not started |
+| Density, density variation, IOI, periodicity and log2 tempo features | First version built; settings provisional |
+| Similarity measures and nearest neighbours | First version built; run on development recordings only |
+| Listening study | Not started |
 
 Onset detection requires each onset to be the top of its peak (`post_max_s =
 0.03`), adopted after listening checks. The earlier setting is kept for
@@ -41,6 +42,8 @@ comparison, and its known limits are documented.
 - [Loading and checking audio](docs/audio_loading.md)
 - [Onset strength and detection](docs/onset_detection.md)
 - [Tempo freeze note](docs/tempo_freeze.md)
+- [Rhythm features](docs/features.md)
+- [Distances and nearest neighbours](docs/distances.md)
 - [Tempo experiments (designed, not run)](docs/tempo_experiments.md)
 - [Listening review of detections](data/annotations/README.md)
 - [Data layout and copyright rules](data/README.md)
@@ -96,6 +99,8 @@ python scripts/sensitivity_post_max.py      # effect on rhythm features
 python scripts/synthetic_post_max.py        # timing on synthetic clicks
 python scripts/tempo_development.py         # tempo estimates (blind run)
 python scripts/compare_tempo_development.py # estimates against tapped tempos
+python scripts/features_development.py      # rhythm features
+python scripts/distances_development.py     # distances and nearest neighbours
 ```
 
 Results go to `outputs/development/`. The scripts never overwrite existing

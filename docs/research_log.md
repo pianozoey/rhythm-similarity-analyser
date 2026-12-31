@@ -291,6 +291,63 @@ section 10 of the protocol (version 1.3):
 Onset detection and tempo estimation are frozen as recorded in
 [tempo_freeze.md](tempo_freeze.md). The tempo experiments are not run.
 
+## 31 December 2026: first feature extraction (Day 4)
+
+**Set-up.** Density, IOIs (seconds and shape), periodicity (seconds and beats)
+and log2 tempo were extracted from the four development recordings, using the
+frozen onset detector and tempo estimator. Definitions are in
+[features.md](features.md). No distances were computed.
+
+**Observations.**
+
+- dev02 has no tempo, so its log2 tempo and periodicity in beats are blank. Its
+  other features were computed.
+- dev01's highest periodicity is at 2.06 estimated beats, not 1. Its tempo is
+  flagged ambiguous, with 86.87 BPM as the alternative.
+- dev03's highest periodicity (0.675) is at 4 beats, about 2.18 s. The curve in
+  seconds stops at 2.0 s and misses it.
+
+**Decision (researcher), same day.** The curve in seconds now runs to 6.0 s, which
+is 4 beats at 40 BPM. The curve in beats is unchanged. No similarity had been
+computed. The observations above were made with the 2.0 s limit.
+
+**Observations after the change.** The highest values in seconds moved to 2.715 s
+in dev01 (0.474) and 4.365 s in dev03 (0.721), both about 8 estimated beats and so
+outside the curve in beats. dev02 and dev04 kept the same highest values.
+
+**Conclusion, and what it does not show.** The features can be computed when
+tempo is missing. The delay ranges are provisional, and the choice matters: the
+two curves still cover different spans. Nothing here shows which feature reflects
+similarity.
+
+## 31 December 2026: first distances (Day 4)
+
+**Set-up.** Eleven method variants were run on the saved features of the four
+development recordings. Methods, missing values and standardisation are described
+in [distances.md](distances.md). No setting was chosen from the results.
+
+**Observations.**
+
+- dev02 has no tempo, so it is blank in the five methods that need one.
+- Nearest neighbours differ between methods. With tempo included, standardising
+  changed dev04's nearest neighbour from dev03 to dev01 (Euclidean).
+- All six distances between the curves in seconds lie between 0.90 and 1.05, so
+  the curves are close to uncorrelated and their ranking rests on small gaps.
+- In beats, dev01 and dev04 are the closest pair (0.23).
+
+**Decision (researcher), same day.** Density variation, which the protocol lists,
+was added to both summary vectors, with the 2 s windows of the earlier sensitivity
+check. The observations above were made before this.
+
+**Observations after the change.** The values equal those of the earlier check
+(0.87, 0.74, 0.93 and 0.87 per second for dev01 to dev04). The order of neighbours
+changed in four of the eight summary methods, and the nearest neighbour changed for
+dev01, dev03 or dev04 in all four. The feature's spread is small enough to be
+chance, but standardising gives it the same weight as the others.
+
+**Conclusion, and what it does not show.** The methods run and can disagree. Four
+recordings cannot show which one is better, and nothing here involves listeners.
+
 ## Template
 
 **Question or hypothesis.** / **Set-up.** / **Observations.** /

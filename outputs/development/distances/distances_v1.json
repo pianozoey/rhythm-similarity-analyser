@@ -1,0 +1,1146 @@
+{
+ "description": "Distances between the four development recordings. Methods are in docs/distances.md.",
+ "features_file": "outputs/development/features/features_v1.json",
+ "features_sha256": "1b52037d430c6f7b8e3637785fd554485e39e84ca4cbe49c155c0a998e95d4fa",
+ "code_sha256": "1e6096031e1167739341ee050c63e3c74e50369f2b36cce51cee4fd02d9693c1",
+ "libraries": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "summary_vectors": {
+  "summary_with_tempo": [
+   "log2_tempo",
+   "density_per_s",
+   "density_variation",
+   "periodicity_strength"
+  ],
+  "summary_without_tempo": [
+   "density_per_s",
+   "density_variation",
+   "periodicity_strength"
+  ]
+ },
+ "summary_values": {
+  "dev01": {
+   "log2_tempo": 7.482979475195673,
+   "density_per_s": 2.0,
+   "density_variation": 0.8660254037844386,
+   "periodicity_strength": 0.47371138960783354
+  },
+  "dev02": {
+   "log2_tempo": null,
+   "density_per_s": 4.85,
+   "density_variation": 0.7433034373659253,
+   "periodicity_strength": 0.15623114539749364
+  },
+  "dev03": {
+   "log2_tempo": 6.78312444695357,
+   "density_per_s": 5.55,
+   "density_variation": 0.9340770846134702,
+   "periodicity_strength": 0.7212581692930596
+  },
+  "dev04": {
+   "log2_tempo": 7.213740644983635,
+   "density_per_s": 4.25,
+   "density_variation": 0.873212459828649,
+   "periodicity_strength": 0.35896122651222556
+  }
+ },
+ "standardisation": {
+  "log2_tempo": {
+   "mean": 7.159948189044293,
+   "std": 0.288235420418713,
+   "fitted_on": [
+    "dev01",
+    "dev03",
+    "dev04"
+   ]
+  },
+  "density_per_s": {
+   "mean": 4.1625,
+   "std": 1.3305896249407627,
+   "fitted_on": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ]
+  },
+  "density_variation": {
+   "mean": 0.8541545963981207,
+   "std": 0.06924540022242177,
+   "fitted_on": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ]
+  },
+  "periodicity_strength": {
+   "mean": 0.42754048270265305,
+   "std": 0.204152946922806,
+   "fitted_on": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ]
+  }
+ },
+ "methods": [
+  {
+   "label": "summary_with_tempo | raw | euclidean",
+   "representation": "summary_with_tempo",
+   "scaling": "raw",
+   "measure": "euclidean",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     null,
+     3.6274243617134094,
+     2.2689664610564426
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     3.6274243617134094,
+     null,
+     0.0,
+     1.4178835944126031
+    ],
+    [
+     2.2689664610564426,
+     null,
+     1.4178835944126031,
+     0.0
+    ]
+   ],
+   "missing": {
+    "dev02": "missing log2_tempo"
+   },
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.2689664610564426
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 3.6274243617134094
+     }
+    ],
+    "dev02": [],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 1.4178835944126031
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 3.6274243617134094
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev03",
+      "distance": 1.4178835944126031
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 2.2689664610564426
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_with_tempo | raw | cosine",
+   "representation": "summary_with_tempo",
+   "scaling": "raw",
+   "measure": "cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     null,
+     0.08751905850570736,
+     0.03622925826401795
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     0.08751905850570736,
+     null,
+     0.0,
+     0.012319425703612906
+    ],
+    [
+     0.03622925826401795,
+     null,
+     0.012319425703612906,
+     0.0
+    ]
+   ],
+   "missing": {
+    "dev02": "missing log2_tempo"
+   },
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.03622925826401795
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.08751905850570736
+     }
+    ],
+    "dev02": [],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.012319425703612906
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 0.08751905850570736
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev03",
+      "distance": 0.012319425703612906
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 0.03622925826401795
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_with_tempo | standardised | euclidean",
+   "representation": "summary_with_tempo",
+   "scaling": "standardised",
+   "measure": "euclidean",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     null,
+     3.9306224428946193,
+     2.014608823279244
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     3.9306224428946193,
+     null,
+     0.0,
+     2.6661629076565525
+    ],
+    [
+     2.014608823279244,
+     null,
+     2.6661629076565525,
+     0.0
+    ]
+   ],
+   "missing": {
+    "dev02": "missing log2_tempo"
+   },
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.014608823279244
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 3.9306224428946193
+     }
+    ],
+    "dev02": [],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.6661629076565525
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 3.9306224428946193
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 2.014608823279244
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 2.6661629076565525
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_with_tempo | standardised | cosine",
+   "representation": "summary_with_tempo",
+   "scaling": "standardised",
+   "measure": "cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     null,
+     1.530984224608417,
+     0.9227873022577666
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1.530984224608417,
+     null,
+     0.0,
+     1.2870422663526795
+    ],
+    [
+     0.9227873022577666,
+     null,
+     1.2870422663526795,
+     0.0
+    ]
+   ],
+   "missing": {
+    "dev02": "missing log2_tempo"
+   },
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.9227873022577666
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.530984224608417
+     }
+    ],
+    "dev02": [],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 1.2870422663526795
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 1.530984224608417
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 0.9227873022577666
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.2870422663526795
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_without_tempo | raw | euclidean",
+   "representation": "summary_without_tempo",
+   "scaling": "raw",
+   "measure": "euclidean",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     2.870253366256276,
+     3.5592710544992467,
+     2.25293569675325
+    ],
+    [
+     2.870253366256276,
+     0.0,
+     0.9195923674196146,
+     0.6465105102827067
+    ],
+    [
+     3.5592710544992467,
+     0.9195923674196146,
+     0.0,
+     1.350912127896754
+    ],
+    [
+     2.25293569675325,
+     0.6465105102827067,
+     1.350912127896754,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.25293569675325
+     },
+     {
+      "rank": 2,
+      "recording": "dev02",
+      "distance": 2.870253366256276
+     },
+     {
+      "rank": 3,
+      "recording": "dev03",
+      "distance": 3.5592710544992467
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.6465105102827067
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.9195923674196146
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 2.870253366256276
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.9195923674196146
+     },
+     {
+      "rank": 2,
+      "recording": "dev04",
+      "distance": 1.350912127896754
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 3.5592710544992467
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.6465105102827067
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.350912127896754
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 2.25293569675325
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_without_tempo | raw | cosine",
+   "representation": "summary_without_tempo",
+   "scaling": "raw",
+   "measure": "cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     0.04852064323464757,
+     0.03196437340323737,
+     0.02922054736378911
+    ],
+    [
+     0.04852064323464757,
+     0.0,
+     0.004675587633564518,
+     0.002558955911745496
+    ],
+    [
+     0.03196437340323737,
+     0.004675587633564518,
+     0.0,
+     0.001645476237874744
+    ],
+    [
+     0.02922054736378911,
+     0.002558955911745496,
+     0.001645476237874744,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.02922054736378911
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.03196437340323737
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 0.04852064323464757
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.002558955911745496
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.004675587633564518
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.04852064323464757
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.001645476237874744
+     },
+     {
+      "rank": 2,
+      "recording": "dev02",
+      "distance": 0.004675587633564518
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.03196437340323737
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev03",
+      "distance": 0.001645476237874744
+     },
+     {
+      "rank": 2,
+      "recording": "dev02",
+      "distance": 0.002558955911745496
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.02922054736378911
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_without_tempo | standardised | euclidean",
+   "representation": "summary_without_tempo",
+   "scaling": "standardised",
+   "measure": "euclidean",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     3.1854508309865417,
+     3.091000078119775,
+     1.7849700445965593
+    ],
+    [
+     3.1854508309865417,
+     0.0,
+     3.940426812119227,
+     2.1700399517322193
+    ],
+    [
+     3.091000078119775,
+     3.940426812119227,
+     0.0,
+     2.208272312587736
+    ],
+    [
+     1.7849700445965593,
+     2.1700399517322193,
+     2.208272312587736,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 1.7849700445965593
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 3.091000078119775
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 3.1854508309865417
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.1700399517322193
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 3.1854508309865417
+     },
+     {
+      "rank": 3,
+      "recording": "dev03",
+      "distance": 3.940426812119227
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 2.208272312587736
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 3.091000078119775
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 3.940426812119227
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 1.7849700445965593
+     },
+     {
+      "rank": 2,
+      "recording": "dev02",
+      "distance": 2.1700399517322193
+     },
+     {
+      "rank": 3,
+      "recording": "dev03",
+      "distance": 2.208272312587736
+     }
+    ]
+   }
+  },
+  {
+   "label": "summary_without_tempo | standardised | cosine",
+   "representation": "summary_without_tempo",
+   "scaling": "standardised",
+   "measure": "cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     1.399996878917088,
+     1.335126650856399,
+     1.1872192080825532
+    ],
+    [
+     1.399996878917088,
+     0.0,
+     1.7090857108543664,
+     0.9577180551174276
+    ],
+    [
+     1.335126650856399,
+     1.7090857108543664,
+     0.0,
+     1.1042969816214108
+    ],
+    [
+     1.1872192080825532,
+     0.9577180551174276,
+     1.1042969816214108,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 1.1872192080825532
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.335126650856399
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 1.399996878917088
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.9577180551174276
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 1.399996878917088
+     },
+     {
+      "rank": 3,
+      "recording": "dev03",
+      "distance": 1.7090857108543664
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 1.1042969816214108
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 1.335126650856399
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 1.7090857108543664
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.9577180551174276
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.1042969816214108
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 1.1872192080825532
+     }
+    ]
+   }
+  },
+  {
+   "label": "periodicity_s | mean-centred cosine",
+   "representation": "periodicity_s",
+   "scaling": "none",
+   "measure": "mean-centred cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     0.9038456548377726,
+     0.9884075191354436,
+     1.0449437412192726
+    ],
+    [
+     0.9038456548377726,
+     0.0,
+     1.0333075315095153,
+     0.9490968431628247
+    ],
+    [
+     0.9884075191354436,
+     1.0333075315095153,
+     0.0,
+     1.0139378429515977
+    ],
+    [
+     1.0449437412192726,
+     0.9490968431628247,
+     1.0139378429515977,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.9038456548377726
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.9884075191354436
+     },
+     {
+      "rank": 3,
+      "recording": "dev04",
+      "distance": 1.0449437412192726
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 0.9038456548377726
+     },
+     {
+      "rank": 2,
+      "recording": "dev04",
+      "distance": 0.9490968431628247
+     },
+     {
+      "rank": 3,
+      "recording": "dev03",
+      "distance": 1.0333075315095153
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 0.9884075191354436
+     },
+     {
+      "rank": 2,
+      "recording": "dev04",
+      "distance": 1.0139378429515977
+     },
+     {
+      "rank": 3,
+      "recording": "dev02",
+      "distance": 1.0333075315095153
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.9490968431628247
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 1.0139378429515977
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 1.0449437412192726
+     }
+    ]
+   }
+  },
+  {
+   "label": "periodicity_beats | mean-centred cosine",
+   "representation": "periodicity_beats",
+   "scaling": "none",
+   "measure": "mean-centred cosine",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     null,
+     0.9004066951974259,
+     0.23211378947808284
+    ],
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     0.9004066951974259,
+     null,
+     0.0,
+     0.7401755696734814
+    ],
+    [
+     0.23211378947808284,
+     null,
+     0.7401755696734814,
+     0.0
+    ]
+   ],
+   "missing": {
+    "dev02": "missing periodicity_beats"
+   },
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.23211378947808284
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.9004066951974259
+     }
+    ],
+    "dev02": [],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.7401755696734814
+     },
+     {
+      "rank": 2,
+      "recording": "dev01",
+      "distance": 0.9004066951974259
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev01",
+      "distance": 0.23211378947808284
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.7401755696734814
+     }
+    ]
+   }
+  },
+  {
+   "label": "ioi_shape | wasserstein",
+   "representation": "ioi_shape",
+   "scaling": "none",
+   "measure": "wasserstein",
+   "recordings": [
+    "dev01",
+    "dev02",
+    "dev03",
+    "dev04"
+   ],
+   "matrix": [
+    [
+     0.0,
+     0.22151264440085044,
+     0.2688172899177441,
+     0.320033053781024
+    ],
+    [
+     0.22151264440085044,
+     0.0,
+     0.15128646671279714,
+     0.1200484178816893
+    ],
+    [
+     0.2688172899177441,
+     0.15128646671279714,
+     0.0,
+     0.12153508719882679
+    ],
+    [
+     0.320033053781024,
+     0.1200484178816893,
+     0.12153508719882679,
+     0.0
+    ]
+   ],
+   "missing": {},
+   "neighbours": {
+    "dev01": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.22151264440085044
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.2688172899177441
+     },
+     {
+      "rank": 3,
+      "recording": "dev04",
+      "distance": 0.320033053781024
+     }
+    ],
+    "dev02": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.1200484178816893
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.15128646671279714
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.22151264440085044
+     }
+    ],
+    "dev03": [
+     {
+      "rank": 1,
+      "recording": "dev04",
+      "distance": 0.12153508719882679
+     },
+     {
+      "rank": 2,
+      "recording": "dev02",
+      "distance": 0.15128646671279714
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.2688172899177441
+     }
+    ],
+    "dev04": [
+     {
+      "rank": 1,
+      "recording": "dev02",
+      "distance": 0.1200484178816893
+     },
+     {
+      "rank": 2,
+      "recording": "dev03",
+      "distance": 0.12153508719882679
+     },
+     {
+      "rank": 3,
+      "recording": "dev01",
+      "distance": 0.320033053781024
+     }
+    ]
+   }
+  }
+ ]
+}
